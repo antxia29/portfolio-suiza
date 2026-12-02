@@ -109,8 +109,8 @@ const IMAGES_DE: ProjectImage[] = [
   },
   {
     src: '/img/schematic.webp',
-    alt: 'Schaltplan in EasyEDA mit Spannungsreglern und MOSFETs',
-    caption: 'Schaltplan (EasyEDA)',
+    alt: 'Schaltplan in EasyEDA, Details aus Vertraulichkeitsgründen unkenntlich gemacht',
+    caption: 'Schaltplan (Details unkenntlich)',
   },
 ];
 
@@ -132,8 +132,8 @@ const IMAGES_EN: ProjectImage[] = [
   },
   {
     src: '/img/schematic.webp',
-    alt: 'EasyEDA schematic with voltage regulators and MOSFETs',
-    caption: 'Schematic (EasyEDA)',
+    alt: 'EasyEDA schematic, details redacted for confidentiality',
+    caption: 'Schematic (details redacted)',
   },
 ];
 

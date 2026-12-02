@@ -5,3 +5,8 @@ dist/
 *.local
 
 .vercel
+
+# Originales de Seaquenz: no se publican (solo las versiones procesadas de public/img)
+Seaquenz/
+
+temp/
