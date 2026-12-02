@@ -6,6 +6,13 @@ export default function Project({ t }: { t: Copy['project'] }) {
   const [open, setOpen] = useState<number | null>(null);
   const total = t.images.length;
   const mid = (total - 1) / 2;
+  // El abanico se ajusta solo al número de fotos, para que las de los extremos
+  // no se salgan de la pantalla.
+  const maxAbs = Math.max(mid, 0.5);
+  const spread = {
+    '--spread-rest': `${(87 / maxAbs).toFixed(2)}%`,
+    '--spread-hover': `${(105 / maxAbs).toFixed(2)}%`,
+  } as CSSProperties;
 
   useEffect(() => {
     if (open === null) return;
@@ -34,7 +41,7 @@ export default function Project({ t }: { t: Copy['project'] }) {
           <h2>{t.title}</h2>
           <p className="lead">{t.intro}</p>
 
-          <div className="coverflow">
+          <div className="coverflow" style={spread}>
             {t.images.map((img, i) => {
               const offset = i - mid;
               const abs = Math.abs(offset);

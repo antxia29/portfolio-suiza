@@ -40,6 +40,8 @@ export interface Copy {
     role: string;
     tagline: string;
     cta: string;
+    pdf: string;
+    pdfLabel: string;
   };
   about: {
     kicker: string;
@@ -103,9 +105,14 @@ const IMAGES_DE: ProjectImage[] = [
     caption: 'PCB-Layout',
   },
   {
+    src: '/img/pcb-real.webp',
+    alt: 'Gefertigte und bestückte Platine in der Hand',
+    caption: 'Gefertigte Platine',
+  },
+  {
     src: '/img/pcb-v2.webp',
     alt: 'Platine v2, SMT-Bestückung in einer Lage',
-    caption: 'Platine v2 (SMT)',
+    caption: 'Platine v2 (single layer SMT)',
   },
   {
     src: '/img/schematic.webp',
@@ -126,9 +133,14 @@ const IMAGES_EN: ProjectImage[] = [
     caption: 'PCB layout',
   },
   {
+    src: '/img/pcb-real.webp',
+    alt: 'Manufactured and assembled board held in the hand',
+    caption: 'Manufactured board',
+  },
+  {
     src: '/img/pcb-v2.webp',
     alt: 'Board v2, single-layer SMT assembly',
-    caption: 'Board v2 (SMT)',
+    caption: 'Board v2 (single layer SMT)',
   },
   {
     src: '/img/schematic.webp',
@@ -152,6 +164,8 @@ export const content: Record<Lang, Copy> = {
       tagline:
         'Ich baue und teste elektronische Systeme. Zurzeit im Praktikum bei einem Drohnenunternehmen.',
       cta: 'Kontakt aufnehmen',
+      pdf: '/pablo-antxia-portfolio-de.pdf',
+      pdfLabel: 'Kurzprofil als PDF',
     },
     about: {
       kicker: 'Über mich',
@@ -272,6 +286,8 @@ export const content: Record<Lang, Copy> = {
       tagline:
         'I build and test electronic systems. Currently interning at a drone company.',
       cta: 'Get in touch',
+      pdf: '/pablo-antxia-portfolio-en.pdf',
+      pdfLabel: 'One-page profile (PDF)',
     },
     about: {
       kicker: 'About',

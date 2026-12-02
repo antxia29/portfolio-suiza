@@ -1,4 +1,5 @@
 import type { Copy } from '../content';
+import { asset } from '../asset';
 
 export default function Hero({ t }: { t: Copy['hero'] }) {
   return (
@@ -12,9 +13,14 @@ export default function Hero({ t }: { t: Copy['hero'] }) {
         </h1>
         <p className="role">{t.role}</p>
         <p className="tagline">{t.tagline}</p>
-        <a href="#contact" className="cta">
-          {t.cta}
-        </a>
+        <div className="hero-actions">
+          <a href="#contact" className="cta">
+            {t.cta}
+          </a>
+          <a href={asset(t.pdf)} className="cta-ghost" download>
+            {t.pdfLabel}
+          </a>
+        </div>
       </div>
     </section>
   );
