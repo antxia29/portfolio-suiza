@@ -4,14 +4,14 @@ Portfolio personal, bilingüe **DE / EN**, publicado en GitHub Pages con un work
 de GitHub Actions. Cada `git push` a `main` compila y publica solo.
 
 - Web: **https://antxia29.github.io/portfolio-suiza/**
-- Página protegida: `/intern/` (contraseña, contenido cifrado)
+- Página protegida: `/intern-xytva/` (contraseña, contenido cifrado)
 - Repositorio: https://github.com/antxia29/portfolio-suiza
 
 ## Estructura
 
 ```
 index.html                 entrada de la web principal
-intern/index.html          entrada de la página protegida (noindex)
+intern-xytva/index.html          entrada de la página protegida (noindex)
 
 src/content.ts             TODO el texto DE/EN y los datos reales
 src/App.tsx                idioma (localStorage), cabecera y secciones
@@ -31,11 +31,11 @@ privado/                   NO se sube nunca (gitignored)
   informal-captions.json   orden y pies de foto
   videos.json              IDs de YouTube
 
-public/intern/vault.bin    sale de privado/, cifrado con AES-256-GCM
+public/intern-xytva/vault.bin    sale de privado/, cifrado con AES-256-GCM
 
 scripts/build-pdf.mjs      genera el PDF desde content.ts
 scripts/build-informal.py  optimiza las fotos a privado/informal/
-scripts/build-vault.mjs    cifra privado/ -> public/intern/vault.bin
+scripts/build-vault.mjs    cifra privado/ -> public/intern-xytva/vault.bin
 scripts/prebuild.mjs       ejecuta lo anterior antes del build
 
 public/img/                imágenes públicas (esquemático pixelado incluido)
@@ -55,18 +55,18 @@ npm run dev      # servidor local
 npm run build    # PDF (de + en), fotos, cifrado y build
 npm run pdf      # solo el PDF  (npm run pdf -- en  para inglés)
 npm run fotos    # solo las fotos -> privado/informal/
-npm run vault    # solo el cifrado -> public/intern/vault.bin
+npm run vault    # solo el cifrado -> public/intern-xytva/vault.bin
 ```
 
 El `prebuild` nunca rompe la compilación: si falta Chrome, Python o la contraseña,
 se queda el archivo que ya estaba generado.
 
-## Página protegida (/intern/)
+## Página protegida (/intern-xytva/)
 
 El contenido **no está en claro en el repositorio**. `npm run vault` lo cifra con
 AES-256-GCM y una clave derivada por PBKDF2-SHA256 (310.000 iteraciones) de la
 contraseña que está en `privado/.intern-pass`. Esa contraseña no se publica en
-ningún sitio: el navegador la pide en `/intern/` y descifra en local.
+ningún sitio: el navegador la pide en `/intern-xytva/` y descifra en local.
 
 Consecuencias:
 
@@ -79,7 +79,7 @@ Consecuencias:
 
 1. Edita `privado/.intern-pass` (una línea, mínimo 8 caracteres).
 2. `npm run vault`
-3. `git add public/intern/vault.bin && git commit && git push`
+3. `git add public/intern-xytva/vault.bin && git commit && git push`
 
 ## Fotos y vídeos
 

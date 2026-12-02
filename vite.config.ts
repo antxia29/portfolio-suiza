@@ -10,7 +10,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
-        intern: fileURLToPath(new URL('./intern/index.html', import.meta.url)),
+        private: fileURLToPath(new URL('./intern-xytva/index.html', import.meta.url)),
       },
     },
   },

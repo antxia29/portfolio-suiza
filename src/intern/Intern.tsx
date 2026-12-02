@@ -69,7 +69,7 @@ type Unlocked = {
 };
 
 async function unlock(password: string): Promise<Unlocked> {
-  const res = await fetch(asset('/intern/vault.bin'), { cache: 'no-store' });
+  const res = await fetch(asset('/intern-xytva/vault.bin'), { cache: 'no-store' });
   if (!res.ok) throw new Error('missing');
 
   const bytes = new Uint8Array(await res.arrayBuffer());

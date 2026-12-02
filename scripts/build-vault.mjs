@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const priv = join(root, 'privado');
-const outDir = join(root, 'public', 'intern');
+const outDir = join(root, 'public', 'intern-xytva');
 const outFile = join(outDir, 'vault.bin');
 
 const ITERATIONS = 310_000;
@@ -109,5 +109,5 @@ writeFileSync(outFile, Buffer.concat([header, salt, iv, tag, ciphertext]));
 
 console.log(
   `[vault] ${photos.length} fotos, ${documents.length} documento(s), ${videos.length} vídeo(s) ` +
-    `-> public/intern/vault.bin (${Math.round(ciphertext.length / 1024)} KB)`
+    `-> public/intern-xytva/vault.bin (${Math.round(ciphertext.length / 1024)} KB)`
 );
