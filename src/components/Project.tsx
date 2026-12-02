@@ -10,8 +10,8 @@ export default function Project({ t }: { t: Copy['project'] }) {
   // no se salgan de la pantalla.
   const maxAbs = Math.max(mid, 0.5);
   const spread = {
-    '--spread-rest': `${(87 / maxAbs).toFixed(2)}%`,
-    '--spread-hover': `${(105 / maxAbs).toFixed(2)}%`,
+    '--spread-rest': `${(100 / maxAbs).toFixed(2)}%`,
+    '--spread-hover': `${(118 / maxAbs).toFixed(2)}%`,
   } as CSSProperties;
 
   useEffect(() => {

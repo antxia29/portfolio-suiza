@@ -97,19 +97,19 @@ const EMAIL = 'pabloantxia@gmail.com';
 
 const IMAGES_DE: ProjectImage[] = [
   {
-    src: '/img/pcb-3d.webp',
-    alt: '3D-Render der Seaquenz-Platine mit Kondensator, Spulen und Steckern',
-    caption: '3D-Render der Platine',
-  },
-  {
-    src: '/img/pcb-layout.webp',
-    alt: 'PCB-Layout mit roten und blauen Kupferflächen',
-    caption: 'PCB-Layout',
-  },
-  {
     src: '/img/pcb-real.webp',
     alt: 'Gefertigte und bestückte Platine in der Hand',
     caption: 'Gefertigte Platine',
+  },
+  {
+    src: '/img/pcb-3d.webp',
+    alt: '3D-Render der Seaquenz-Platine mit Kondensator, Spulen und Steckern',
+    caption: '3D-Vorschau',
+  },
+  {
+    src: '/img/schematic.webp',
+    alt: 'Schaltplan in EasyEDA, Details aus Vertraulichkeitsgründen unkenntlich gemacht',
+    caption: 'Schaltplan (Details unkenntlich)',
   },
   {
     src: '/img/pcb-v2.webp',
@@ -117,27 +117,27 @@ const IMAGES_DE: ProjectImage[] = [
     caption: 'Platine v2 (single layer SMT)',
   },
   {
-    src: '/img/schematic.webp',
-    alt: 'Schaltplan in EasyEDA, Details aus Vertraulichkeitsgründen unkenntlich gemacht',
-    caption: 'Schaltplan (Details unkenntlich)',
+    src: '/img/pcb-layout.webp',
+    alt: 'PCB-Layout mit roten und blauen Kupferflächen',
+    caption: 'PCB-Layout',
   },
 ];
 
 const IMAGES_EN: ProjectImage[] = [
   {
-    src: '/img/pcb-3d.webp',
-    alt: '3D render of the Seaquenz board with capacitor, inductors and connectors',
-    caption: '3D render of the board',
-  },
-  {
-    src: '/img/pcb-layout.webp',
-    alt: 'PCB layout with red and blue copper areas',
-    caption: 'PCB layout',
-  },
-  {
     src: '/img/pcb-real.webp',
     alt: 'Manufactured and assembled board held in the hand',
     caption: 'Manufactured board',
+  },
+  {
+    src: '/img/pcb-3d.webp',
+    alt: '3D render of the Seaquenz board with capacitor, inductors and connectors',
+    caption: '3D preview',
+  },
+  {
+    src: '/img/schematic.webp',
+    alt: 'EasyEDA schematic, details redacted for confidentiality',
+    caption: 'Schematic (details redacted)',
   },
   {
     src: '/img/pcb-v2.webp',
@@ -145,9 +145,9 @@ const IMAGES_EN: ProjectImage[] = [
     caption: 'Board v2 (single layer SMT)',
   },
   {
-    src: '/img/schematic.webp',
-    alt: 'EasyEDA schematic, details redacted for confidentiality',
-    caption: 'Schematic (details redacted)',
+    src: '/img/pcb-layout.webp',
+    alt: 'PCB layout with red and blue copper areas',
+    caption: 'PCB layout',
   },
 ];
 
