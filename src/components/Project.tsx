@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import type { Copy } from '../content';
+import { asset } from '../asset';
 
 export default function Project({ t }: { t: Copy['project'] }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -52,7 +53,7 @@ export default function Project({ t }: { t: Copy['project'] }) {
                   onClick={() => setOpen(i)}
                   aria-label={img.caption}
                 >
-                  <img src={img.src} alt={img.alt} />
+                  <img src={asset(img.src)} alt={img.alt} />
                   <span className="cover-caption">{img.caption}</span>
                 </button>
               );
@@ -89,7 +90,7 @@ export default function Project({ t }: { t: Copy['project'] }) {
             ←
           </button>
           <figure className="lightbox-figure" onClick={(e) => e.stopPropagation()}>
-            <img src={t.images[open].src} alt={t.images[open].alt} />
+            <img src={asset(t.images[open].src)} alt={t.images[open].alt} />
             <figcaption>
               <span>{t.images[open].caption}</span>
               <span className="lightbox-count">

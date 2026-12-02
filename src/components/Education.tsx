@@ -1,4 +1,5 @@
 import type { Copy } from '../content';
+import { asset } from '../asset';
 
 export default function Education({ t }: { t: Copy['education'] }) {
   return (
@@ -13,7 +14,7 @@ export default function Education({ t }: { t: Copy['education'] }) {
           {t.items.map((item, i) => (
             <div className="edu" key={i}>
               <div className="edu-logo">
-                <img src={item.logo} alt={item.logoAlt} />
+                <img src={asset(item.logo)} alt={item.logoAlt} />
               </div>
               <div className="edu-text">
                 <h3>{item.school}</h3>
