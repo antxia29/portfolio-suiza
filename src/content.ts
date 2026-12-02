@@ -118,8 +118,8 @@ const IMAGES_DE: ProjectImage[] = [
   },
   {
     src: '/img/pcb-layout.webp',
-    alt: 'PCB-Layout mit roten und blauen Kupferflächen',
-    caption: 'PCB-Layout',
+    alt: 'Layout der Platine v1 mit roten und blauen Kupferflächen',
+    caption: 'Board v1',
   },
 ];
 
@@ -146,8 +146,8 @@ const IMAGES_EN: ProjectImage[] = [
   },
   {
     src: '/img/pcb-layout.webp',
-    alt: 'PCB layout with red and blue copper areas',
-    caption: 'PCB layout',
+    alt: 'Board v1 layout with red and blue copper areas',
+    caption: 'Board v1',
   },
 ];
 
