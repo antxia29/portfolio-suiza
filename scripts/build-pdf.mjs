@@ -221,7 +221,7 @@ const html = `<!DOCTYPE html>
   </div>
 
   <footer>
-    <span><a href="https://portfolio-suiza.vercel.app">portfolio-suiza.vercel.app</a></span>
+    <span><a href="https://antxia29.github.io/portfolio-suiza/">antxia29.github.io/portfolio-suiza</a></span>
     <span>${esc(t.contact.location)} · 2026</span>
   </footer>
 </body>
