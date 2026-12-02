@@ -26,3 +26,6 @@ run('pdf en', process.execPath, ['scripts/build-pdf.mjs', 'en']);
 for (const py of ['python', 'python3']) {
   if (run('fotos', py, ['scripts/build-informal.py'])) break;
 }
+
+// 3. Cifrado del material privado de /intern (necesita privado/.intern-pass)
+run('vault', process.execPath, ['scripts/build-vault.mjs']);

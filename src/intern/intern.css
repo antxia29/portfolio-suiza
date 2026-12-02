@@ -125,7 +125,7 @@ button {
   grid-template-columns: repeat(2, 1fr);
   gap: 40px 32px;
 }
-.i-card h2 {
+.i-card h3 {
   font-family: var(--display);
   font-size: 1.05rem;
   font-weight: 600;
@@ -216,6 +216,104 @@ button {
   font-size: 12px;
   color: var(--muted);
   margin-top: 8px;
+}
+
+/* Puerta de contraseña */
+.i-gate {
+  max-width: 560px;
+}
+.i-form {
+  margin-top: 32px;
+}
+.i-form label {
+  display: block;
+  font-family: var(--display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.i-form-row {
+  display: flex;
+  gap: 10px;
+}
+.i-form input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 16px;
+  letter-spacing: 0.2em;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.i-form input:focus {
+  border-color: var(--ink);
+}
+.i-form button {
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 14px 24px;
+  background: var(--ink);
+  color: var(--bg);
+  border: 1px solid var(--ink);
+  cursor: pointer;
+  transition: background 0.2s ease;
+  white-space: nowrap;
+}
+.i-form button:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.i-form button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.i-error {
+  margin-top: 14px;
+  font-size: 13.5px;
+  color: #b3261e;
+}
+.i-hint {
+  margin-top: 18px;
+  font-size: 12.5px;
+  color: var(--muted);
+  max-width: 420px;
+}
+
+.i-open-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.i-lock {
+  font-family: var(--display);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  background: none;
+  border: 1px solid var(--line);
+  padding: 7px 14px;
+  cursor: pointer;
+  color: var(--muted);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.i-lock:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.i-empty-note {
+  margin-top: 4px;
+}
+.i-videos {
+  margin-bottom: 8px;
 }
 
 /* Documentos */

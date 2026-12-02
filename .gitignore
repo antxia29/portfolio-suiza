@@ -13,3 +13,6 @@ temp/
 
 # Originales de logos y fotos de trabajo (solo se publican las versiones de public/img)
 Ikerlan/
+
+# Material privado de /intern (se publica solo cifrado en public/intern/vault.bin)
+privado/

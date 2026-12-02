@@ -9,6 +9,7 @@
     "prebuild": "node scripts/prebuild.mjs",
     "pdf": "node scripts/build-pdf.mjs",
     "fotos": "python scripts/build-informal.py",
+    "vault": "node scripts/build-vault.mjs",
     "preview": "vite preview"
   },
   "devDependencies": {
