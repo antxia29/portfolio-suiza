@@ -121,29 +121,29 @@ const html = `<!DOCTYPE html>
   html, body { background:#f2efe9; }
   body {
     width:210mm; min-height:297mm; padding:13mm 14mm;
-    font-family:'Inter',sans-serif; font-size:9.2pt; line-height:1.45; color:#0d0d0d;
+    font-family:'Inter',sans-serif; font-size:8.7pt; line-height:1.38; color:#0d0d0d;
     -webkit-font-smoothing:antialiased;
   }
 
-  header { border-bottom:1.4pt solid #0d0d0d; padding-bottom:7mm; margin-bottom:7mm; }
+  header { border-bottom:1.4pt solid #0d0d0d; padding-bottom:5mm; margin-bottom:5.5mm; }
   .badge { font-family:'Space Grotesk'; font-size:6.4pt; letter-spacing:.18em; text-transform:uppercase; color:#1d3bff; font-weight:600; }
-  h1 { font-family:'Space Grotesk'; font-size:34pt; font-weight:600; letter-spacing:-.045em; line-height:.95; margin:3mm 0 2mm; }
+  h1 { font-family:'Space Grotesk'; font-size:30pt; font-weight:600; letter-spacing:-.045em; line-height:.95; margin:2.5mm 0 1.5mm; }
   .role { font-family:'Space Grotesk'; font-size:10pt; font-weight:500; margin-bottom:3mm; }
   .contact { font-size:7.6pt; color:#5f5f5a; }
   .contact b { color:#0d0d0d; font-weight:500; }
 
-  .cols { display:grid; grid-template-columns: 1fr 64mm; gap:9mm; }
+  .cols { display:grid; grid-template-columns: 1fr 55mm; gap:7mm; }
 
   h2 {
     font-family:'Space Grotesk'; font-size:6.6pt; font-weight:600; letter-spacing:.16em;
     text-transform:uppercase; color:#1d3bff; margin-bottom:2.5mm;
     padding-bottom:1.2mm; border-bottom:.5pt solid #d6d1c6;
   }
-  section { margin-bottom:8mm; }
+  section { margin-bottom:5mm; }
   section:last-child { margin-bottom:0; }
 
   p { color:#3a3a37; margin-bottom:2mm; }
-  .item { margin-bottom:4.5mm; }
+  .item { margin-bottom:3.4mm; }
   .item:last-child { margin-bottom:0; }
   .item-head { display:flex; justify-content:space-between; align-items:baseline; gap:4mm; }
   h3 { font-family:'Space Grotesk'; font-size:9pt; font-weight:600; letter-spacing:-.01em; }

@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "prebuild": "node scripts/build-pdf.mjs de && node scripts/build-pdf.mjs en",
+    "prebuild": "node scripts/prebuild.mjs",
     "pdf": "node scripts/build-pdf.mjs",
+    "fotos": "python scripts/build-informal.py",
     "preview": "vite preview"
   },
   "devDependencies": {

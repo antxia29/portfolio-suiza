@@ -274,15 +274,34 @@ button {
 }
 
 /* ===== Experiencia ===== */
-.card {
+.exp {
+  display: flex;
+  align-items: flex-start;
+  gap: 26px;
   border-top: 1px solid var(--line);
   padding: 22px 0;
 }
-.card:first-of-type {
+.exp:first-of-type {
   border-top: none;
   padding-top: 0;
 }
-.card h3 {
+.exp-logo {
+  flex: 0 0 132px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 2px;
+}
+.exp-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.exp-text {
+  min-width: 0;
+}
+.exp-text h3 {
   font-family: var(--font-display);
   font-size: 1.05rem;
   font-weight: 600;
@@ -294,16 +313,16 @@ button {
   color: var(--muted);
   margin-bottom: 12px;
 }
-.card ul {
+.exp-text ul {
   list-style: none;
 }
-.card li {
+.exp-text li {
   position: relative;
   padding-left: 18px;
   font-size: 14.5px;
   margin-bottom: 6px;
 }
-.card li::before {
+.exp-text li::before {
   content: '';
   position: absolute;
   left: 0;
@@ -643,6 +662,13 @@ button {
   .edu-logo {
     flex-basis: 96px;
     height: 52px;
+  }
+  .exp {
+    gap: 16px;
+  }
+  .exp-logo {
+    flex-basis: 76px;
+    height: 40px;
   }
   .footer .container {
     flex-direction: column;

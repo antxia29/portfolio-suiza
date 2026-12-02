@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { videos } from './videos';
-import { photos } from './photos';
+import { photos } from './photos.generated';
 import { asset } from '../asset';
 
 type Lang = 'de' | 'en';
@@ -15,6 +15,11 @@ const copy = {
     emptyNote: 'Sobald die ersten Clips auf YouTube liegen, erscheinen sie hier.',
     photosTitle: 'Fotos',
     photosNote: 'Werkstatt, Testflüge, fliegender Aufbau.',
+    docsTitle: 'Dokumente',
+    docsNote: 'Zum Anschauen und Herunterladen.',
+    letterTitle: 'Empfehlungsschreiben',
+    letterMeta: 'PDF · 1 Seite · unterschrieben',
+    letterCta: 'Herunterladen',
     back: 'Zurück zum Portfolio',
     foot: 'Nicht verlinkt · nicht indexiert',
   },
@@ -27,6 +32,11 @@ const copy = {
     emptyNote: 'They will appear here as soon as the first clips are on YouTube.',
     photosTitle: 'Photos',
     photosNote: 'Workshop, test flights, the flying prototype.',
+    docsTitle: 'Documents',
+    docsNote: 'To read or download.',
+    letterTitle: 'Letter of recommendation',
+    letterMeta: 'PDF · 1 page · signed',
+    letterCta: 'Download',
     back: 'Back to the portfolio',
     foot: 'Not linked · not indexed',
   },
@@ -115,17 +125,35 @@ export default function Intern() {
             <div className="i-photo-grid">
               {photos.map((p) => (
                 <figure key={p.src} className="i-photo">
-                  <img
-                    src={asset(p.src)}
-                    alt={p.alt}
-                    className={p.portrait ? 'is-portrait' : ''}
-                  />
-                  <figcaption>{p.caption}</figcaption>
+                  <img src={asset(p.src)} alt={p.alt} />
+                  {p.caption && <figcaption>{p.caption}</figcaption>}
                 </figure>
               ))}
             </div>
           </section>
         )}
+
+        <section className="i-docs">
+          <h2 className="i-h2">{t.docsTitle}</h2>
+          <p className="i-sub">{t.docsNote}</p>
+          <a
+            className="i-doc"
+            href={asset('/empfehlungsschreiben.pdf')}
+            download="Empfehlungsschreiben-Pablo-Antxia-Seaquenz.pdf"
+          >
+            <span className="i-doc-icon" aria-hidden="true">
+              PDF
+            </span>
+            <span className="i-doc-body">
+              <span className="i-doc-kicker">
+                Seaquenz · Xabier Ochoa de Eribe, Director
+              </span>
+              <span className="i-doc-title">{t.letterTitle}</span>
+              <span className="i-doc-meta">{t.letterMeta}</span>
+            </span>
+            <span className="i-doc-cta">{t.letterCta} ↓</span>
+          </a>
+        </section>
 
         <a className="i-back" href={import.meta.env.BASE_URL}>
           ← {t.back}

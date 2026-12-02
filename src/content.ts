@@ -5,6 +5,8 @@ export interface ExperienceItem {
   org: string;
   period: string;
   bullets: string[];
+  logo?: string;
+  logoAlt?: string;
 }
 
 export interface EducationItem {
@@ -177,25 +179,42 @@ export const content: Record<Lang, Copy> = {
     },
     experience: {
       kicker: 'Berufserfahrung',
-      title: 'Praktika bei Seaquenz',
+      title: 'Praktika',
       items: [
         {
-          role: 'Praktikant – Elektronik',
-          org: 'Seaquenz',
-          period: '04.2025 – 08.2025',
+          role: 'Praktikum & Bachelorarbeiten (TFG)',
+          org: 'Ikerlan',
+          period: 'Februar 2027 – Juni 2027 (geplant)',
+          logo: '/img/logo-ikerlan.png',
+          logoAlt: 'Logo von Ikerlan',
           bullets: [
-            'Konzeption und Integration der elektronischen Systeme eines von Grund auf neu gebauten UAV',
-            'Aufbau und Test der Elektronik von Anfang an',
+            'Digitaler Zwilling eines PMSM-Motors (Physik + KI), Arbeitssprache Baskisch',
+            'Physik: Echtzeit-Zwilling auf PXI/Speedgoed, Abgleich mit realen Messungen; physikalische Modelle, PINN und Residualmodelle',
+            'Elektronik: den Zwilling als Basis nutzen, um die Entwicklung KI-basierter Embedded-Systeme zu automatisieren — Testfälle, Validierungskampagnen, Auswertung und Deployment aus Simulink',
+            'Ergebnis: eine Demonstrator-Plattform',
           ],
         },
         {
           role: 'Praktikant – Kommunikation & KI',
           org: 'Seaquenz',
-          period: '11.2025 – 07.2026',
+          period: 'November 2025 – Juli 2026',
+          logo: '/img/logo-seaquenz.png',
+          logoAlt: 'Logo von Seaquenz',
           bullets: [
             '4G-Übertragung von Video und Telemetrie umgesetzt',
             'LiDAR integriert',
             'KI-Modelle auf NVIDIA Jetson deployt',
+          ],
+        },
+        {
+          role: 'Praktikant – Elektronik',
+          org: 'Seaquenz',
+          period: 'April 2025 – August 2025',
+          logo: '/img/logo-seaquenz.png',
+          logoAlt: 'Logo von Seaquenz',
+          bullets: [
+            'Konzeption und Integration der elektronischen Systeme eines von Grund auf neu gebauten UAV',
+            'Aufbau und Test der Elektronik von Anfang an',
           ],
         },
       ],
@@ -299,25 +318,42 @@ export const content: Record<Lang, Copy> = {
     },
     experience: {
       kicker: 'Experience',
-      title: 'Internships at Seaquenz',
+      title: 'Internships',
       items: [
         {
-          role: 'Electronics Intern',
-          org: 'Seaquenz',
-          period: '04/2025 – 08/2025',
+          role: 'Internship & Bachelor theses (TFG)',
+          org: 'Ikerlan',
+          period: 'February 2027 – June 2027 (planned)',
+          logo: '/img/logo-ikerlan.png',
+          logoAlt: 'Ikerlan logo',
           bullets: [
-            'Designed and integrated the electronics of a UAV built from scratch',
-            'Built and tested the electronics from the ground up',
+            'Hybrid digital twin of a PMSM motor (physics + AI), working language Basque',
+            'Physics: real-time twin on PXI/Speedgoed, validated against real measurements; physical models, PINNs and residual models',
+            'Electronics: using that twin to automate the development of AI-based embedded systems — test cases, validation campaigns, analysis and deployment from Simulink',
+            'Outcome: a demonstrator platform',
           ],
         },
         {
           role: 'Communications & AI Intern',
           org: 'Seaquenz',
-          period: '11/2025 – 07/2026',
+          period: 'November 2025 – July 2026',
+          logo: '/img/logo-seaquenz.png',
+          logoAlt: 'Seaquenz logo',
           bullets: [
             'Implemented 4G video and telemetry transmission',
             'Integrated LiDAR',
             'Deployed AI models on NVIDIA Jetson',
+          ],
+        },
+        {
+          role: 'Electronics Intern',
+          org: 'Seaquenz',
+          period: 'April 2025 – August 2025',
+          logo: '/img/logo-seaquenz.png',
+          logoAlt: 'Seaquenz logo',
+          bullets: [
+            'Designed and integrated the electronics of a UAV built from scratch',
+            'Built and tested the electronics from the ground up',
           ],
         },
       ],
