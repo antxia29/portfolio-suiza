@@ -1,18 +1,19 @@
-export default function About() {
+import type { Copy } from '../content';
+
+export default function About({ t }: { t: Copy['about'] }) {
   return (
-    <section id="sobre" className="section">
-      <div className="container">
-        <div className="section-title">Sobre mí</div>
-        <h2>Breve presentación</h2>
-        <p>
-          Soy [Tu Nombre], [edad] años, basado en [ciudad, país]. Me interesa
-          el diseño limpio y los productos que funcionan bien.
-        </p>
-        <p>
-          Este portfolio resume mi trabajo. A continuación encontrarás el
-          resumen de mis prácticas en la empresa de drones y otros proyectos.
-        </p>
-        <div className="hairline" />
+    <section id="about" className="section" data-reveal>
+      <div className="container section-grid">
+        <div className="section-head">
+          <span className="section-num">01</span>
+          <div className="section-kicker">{t.kicker}</div>
+        </div>
+        <div className="section-body">
+          <h2>{t.title}</h2>
+          {t.paragraphs.map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+        </div>
       </div>
     </section>
   );

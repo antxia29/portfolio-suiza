@@ -1,40 +1,39 @@
-# Portfolio suiza
+# Portfolio suiza — Pablo Antxia
 
-Web sencilla, mobile-first, estilo suizo/minimalista. Desplegada en Vercel.
+Web sencilla, mobile-first, estilo suizo/minimalista. Bilingüe **DE / EN** (selector en la cabecera). Desplegada en Vercel.
 
 ## Estructura
 ```
-public/resumen.html   # versión imprimible a PDF (resumen para RRHH)
-src/App.tsx            # secciones y navegación
-src/components/        # Hero, About, DronesPracticas, Proyectos, Contacto, FooterBar
-src/styles.css         # estilos (mobile first, hairlines, sin rounded-2xl)
+src/content.ts          # TODO el texto en alemán (B2) e inglés, datos reales
+src/App.tsx             # estado de idioma (localStorage), navegación y secciones
+src/components/         # Hero, About, Experience, Education, Skills, Contacto, FooterBar
+src/styles.css          # estilos (mobile first, hairlines, sin rounded-2xl)
+public/resumen.html     # resumen A4 bilingüe (DE/EN) para imprimir a PDF
 index.html
 vite.config.ts
-tsconfig.json
+vercel.json
 ```
 
-## 1. Pon tus recursos reales (sustituye los placeholders)
-Busca en `src/` y `public/` los textos entre corchetes `[...]` y réstalos por tus datos reales:
-- Nombre, ciudad, email, tel., WhatsApp
-- Sobre mí
-- Prácticas en empresa de drones: fechas, tareas y resultados reales
-- Proyectos
+## Editar contenido
+Todo el texto vive en `src/content.ts` (objetos `de` y `en`). Para cambiar algo, edita ahí y vuelve a desplegar.
 
-**Fotos:** pon tus imágenes locales en `public/img/` y usa `src="/img/nombre.jpg"`. Nada de hotlinks.
+Datos reales ya cargados del CV:
+- Pablo Antxia — Física y Electrotecnia (UPV/EHU, 4.º año), Erasmus KIT 2025-2026
+- Prácticas Seaquenz: 04.2025–08.2025 (electrónica UAV) y 11.2025–07.2026 (4G, LiDAR, NVIDIA Jetson)
+- Idiomas: ES/EU nativos, EN C1, DE B2.1
+- Programación: Python, Fortran, Java, Arduino
 
-## 2. Resumen PDF para RRHH
-Abre `public/resumen.html` en el navegador → Imprimir → guardar como PDF (destino "Guardar como PDF"). Guárdalo como `public/resumen.pdf` o envíalo directamente. Es una hoja A4 limpia sin navegación.
+## Resumen PDF para RRHH
+Abre `public/resumen.html` en el navegador → elige DE o EN → Imprimir → Guardar como PDF. Una hoja A4 limpia, sin navegación.
 
-## 3. Desplegar en Vercel
-Opción A (desde GitHub): sube el código a un repositorio y conéctalo a Vercel. Build command: `npm run build`, output directory: `dist`.
-Opción B (CLI): `vercel` en esta carpeta.
-
-## Scripts
-- `npm run dev` — servidor local
-- `npm run build` — `tsc --noEmit && vite build` (limpio)
-- `npm run preview` — previsualizar el build
+## Desplegar
+```bash
+npm run build
+vercel deploy --yes --prod --name portfolio-suiza
+```
+Producción: https://portfolio-suiza.vercel.app
 
 ## Notas de diseño
 - 0 tarjetas glass, 0 rounded-2xl, 0 iconos genéricos, 0 datos inventados.
-- Todo el contenido debe ser real y verificable.
-- Mobile first: prueba primero a 390 px.
+- Mobile first: probar primero a 390 px.
+- Alemán natural (B2, sin florituras) e inglés humanizado.

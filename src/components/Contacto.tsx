@@ -1,25 +1,28 @@
-export default function Contacto() {
+import type { Copy } from '../content';
+
+export default function Contacto({ t }: { t: Copy['contact'] }) {
   return (
-    <section id="contacto" className="section">
-      <div className="container">
-        <div className="section-title">Contacto</div>
-        <h2>Hablemos</h2>
-        <div className="contact-item">
-          <strong>Email:</strong> <a href="mailto:tu@email.com">tu@email.com</a>
+    <section id="contact" className="section" data-reveal>
+      <div className="container section-grid">
+        <div className="section-head">
+          <span className="section-num">06</span>
+          <div className="section-kicker">{t.kicker}</div>
         </div>
-        <div className="contact-item">
-          <strong>Teléfono:</strong> <a href="tel:+41XXXXXXXXX">+41 XX XXX XX XX</a>
-        </div>
-        <div className="contact-item">
-          <strong>WhatsApp:</strong>
-          <a href="https://wa.me/41XXXXXXXXX?text=Hola,%20te%20escribo%20desde%20tu%20portfolio">
-            Abrir WhatsApp
+        <div className="section-body">
+          <h2>{t.title}</h2>
+          <a className="contact-email" href={`mailto:${t.email}`}>
+            {t.email}
           </a>
+          <div className="contact-lines">
+            <span>
+              <a href={t.phoneHref}>{t.phone}</a>
+            </span>
+            <span>
+              <a href={t.whatsappHref}>{t.whatsapp}</a>
+            </span>
+            <span>{t.location}</span>
+          </div>
         </div>
-        <p className="contact-item">
-          Ubicación: [ciudad, país]
-        </p>
-        <div className="hairline" />
       </div>
     </section>
   );

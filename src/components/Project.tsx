@@ -1,0 +1,107 @@
+import { useEffect, useState } from 'react';
+import type { Copy } from '../content';
+
+export default function Project({ t }: { t: Copy['project'] }) {
+  const [open, setOpen] = useState<number | null>(null);
+  const total = t.images.length;
+
+  useEffect(() => {
+    if (open === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(null);
+      if (e.key === 'ArrowRight') setOpen((i) => (i === null ? i : (i + 1) % total));
+      if (e.key === 'ArrowLeft')
+        setOpen((i) => (i === null ? i : (i - 1 + total) % total));
+    };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [open, total]);
+
+  return (
+    <section id="project" className="section" data-reveal>
+      <div className="container section-grid">
+        <div className="section-head">
+          <span className="section-num">03</span>
+          <div className="section-kicker">{t.kicker}</div>
+        </div>
+        <div className="section-body">
+          <h2>{t.title}</h2>
+          <p className="lead">{t.intro}</p>
+          <div className="gallery">
+            {t.images.map((img, i) => (
+              <button
+                key={img.src}
+                type="button"
+                className="gallery-item"
+                onClick={() => setOpen(i)}
+                aria-label={img.caption}
+              >
+                <img src={img.src} alt={img.alt} />
+                <span className="gallery-caption">
+                  <span>{img.caption}</span>
+                  <span className="gallery-plus" aria-hidden="true">
+                    +
+                  </span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {open !== null && (
+        <div
+          className="lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={t.title}
+          onClick={() => setOpen(null)}
+        >
+          <button
+            type="button"
+            className="lightbox-close"
+            onClick={() => setOpen(null)}
+            aria-label="Close"
+          >
+            ×
+          </button>
+          <button
+            type="button"
+            className="lightbox-nav prev"
+            onClick={(e) => {
+              e.stopPropagation();
+              setOpen((open - 1 + total) % total);
+            }}
+            aria-label="Previous"
+          >
+            ←
+          </button>
+          <figure className="lightbox-figure" onClick={(e) => e.stopPropagation()}>
+            <img src={t.images[open].src} alt={t.images[open].alt} />
+            <figcaption>
+              <span>{t.images[open].caption}</span>
+              <span className="lightbox-count">
+                {open + 1} / {total}
+              </span>
+            </figcaption>
+          </figure>
+          <button
+            type="button"
+            className="lightbox-nav next"
+            onClick={(e) => {
+              e.stopPropagation();
+              setOpen((open + 1) % total);
+            }}
+            aria-label="Next"
+          >
+            →
+          </button>
+        </div>
+      )}
+    </section>
+  );
+}

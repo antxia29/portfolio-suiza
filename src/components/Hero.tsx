@@ -1,16 +1,32 @@
-export default function Hero() {
+import type { Copy } from '../content';
+
+export default function Hero({ t }: { t: Copy['hero'] }) {
   return (
     <section className="hero">
-      <div className="container">
-        <span className="badge">Portfolio personal · Suiza</span>
-        <h1>[Tu Nombre]</h1>
-        <p className="sub">
-          Diseño y desarrollo de producto. Actualmente en prácticas en una
-          empresa de drones.
-        </p>
-        <a href="#contacto" className="cta">
-          Contactar
-        </a>
+      <div className="container hero-grid">
+        <div className="hero-copy">
+          <span className="hero-badge">{t.badge}</span>
+          <h1>
+            Pablo
+            <br />
+            Antxia
+          </h1>
+          <p className="role">{t.role}</p>
+          <p className="tagline">{t.tagline}</p>
+          <a href="#contact" className="cta">
+            {t.cta}
+          </a>
+        </div>
+        <div className="hero-media">
+          <img
+            src="/img/pcb-layout.webp"
+            alt="PCB-Layout der Seaquenz-Platine"
+            width={1070}
+            height={1048}
+            {...{ fetchpriority: 'high' }}
+          />
+          <span className="media-tag">UAV · Seaquenz</span>
+        </div>
       </div>
     </section>
   );
