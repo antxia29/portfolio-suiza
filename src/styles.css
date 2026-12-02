@@ -360,7 +360,7 @@ button {
   overflow: hidden;
   cursor: pointer;
   z-index: var(--z);
-  transform: translateX(calc(var(--offset) * 66%))
+  transform: translateX(calc(var(--offset) * 58%))
     translateZ(calc(var(--abs) * -130px))
     rotateY(calc(var(--offset) * -26deg))
     scale(calc(1 - var(--abs) * 0.07));
@@ -370,17 +370,25 @@ button {
     filter 0.4s ease, box-shadow 0.4s ease;
 }
 .coverflow:hover .cover {
-  transform: translateX(calc(var(--offset) * 82%))
+  transform: translateX(calc(var(--offset) * 70%))
     translateZ(calc(var(--abs) * -55px))
     rotateY(calc(var(--offset) * -30deg))
     scale(calc(1 - var(--abs) * 0.04));
   filter: brightness(1);
 }
+/* La tarjeta se abre en su propia posición: si se moviera al centro, el ratón
+   dejaría de estar encima y entraría en un bucle de abrir/cerrar. */
 .cover:hover {
-  transform: translateZ(210px) rotateY(0deg) scale(1.08) !important;
-  filter: brightness(1.05) !important;
+  transform: translateX(calc(var(--offset) * 70%))
+    translateZ(60px)
+    rotateY(calc(var(--offset) * -18deg))
+    scale(1.1) !important;
+  filter: brightness(1.04) !important;
   z-index: 30 !important;
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.25);
+}
+.coverflow:hover .cover:not(:hover) {
+  filter: brightness(0.86);
 }
 .cover img {
   width: 100%;
