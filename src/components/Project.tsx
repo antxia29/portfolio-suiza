@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import type { Copy } from '../content';
 
 export default function Project({ t }: { t: Copy['project'] }) {
   const [open, setOpen] = useState<number | null>(null);
   const total = t.images.length;
+  const mid = (total - 1) / 2;
 
   useEffect(() => {
     if (open === null) return;
@@ -31,24 +32,31 @@ export default function Project({ t }: { t: Copy['project'] }) {
         <div className="section-body">
           <h2>{t.title}</h2>
           <p className="lead">{t.intro}</p>
-          <div className="gallery">
-            {t.images.map((img, i) => (
-              <button
-                key={img.src}
-                type="button"
-                className="gallery-item"
-                onClick={() => setOpen(i)}
-                aria-label={img.caption}
-              >
-                <img src={img.src} alt={img.alt} />
-                <span className="gallery-caption">
-                  <span>{img.caption}</span>
-                  <span className="gallery-plus" aria-hidden="true">
-                    +
-                  </span>
-                </span>
-              </button>
-            ))}
+
+          <div className="coverflow">
+            {t.images.map((img, i) => {
+              const offset = i - mid;
+              const abs = Math.abs(offset);
+              return (
+                <button
+                  key={img.src}
+                  type="button"
+                  className="cover"
+                  style={
+                    {
+                      '--offset': offset,
+                      '--abs': abs,
+                      '--z': 10 - Math.round(abs),
+                    } as CSSProperties
+                  }
+                  onClick={() => setOpen(i)}
+                  aria-label={img.caption}
+                >
+                  <img src={img.src} alt={img.alt} />
+                  <span className="cover-caption">{img.caption}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
