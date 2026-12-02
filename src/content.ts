@@ -147,7 +147,7 @@ export const content: Record<Lang, Copy> = {
       contact: 'Kontakt',
     },
     hero: {
-      badge: 'Portfolio · Suiza',
+      badge: 'Portfolio · Schweiz',
       role: 'Student der Physik und Elektrotechnik',
       tagline:
         'Ich baue und teste elektronische Systeme. Zurzeit im Praktikum bei einem Drohnenunternehmen.',
