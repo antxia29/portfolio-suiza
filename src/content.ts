@@ -286,14 +286,14 @@ export const content: Record<Lang, Copy> = {
       kicker: 'Eigenes Projekt',
       title: 'Schachmaschine',
       intro:
-        'Seit Januar 2023 baue ich eine Maschine, die Schachfiguren selbst bewegt: zwei Schrittmotoren, ein Elektromagnet und eine Platine, die ich selbst entworfen habe. Fertig ist sie noch nicht. Das ist der Weg bis heute, mit allen Umwegen.',
+        'Seit Januar 2023 baue ich eine Maschine, die Schachfiguren selbst bewegt. Das ist der Weg bis heute, mit allen Umwegen.',
       figuresLabel: 'Die Platine',
       figures: CHESS_IMAGES_DE,
       entries: [
         {
           when: 'Januar 2023',
           title: 'Der Start',
-          text: 'Im zweiten Studienjahr habe ich das Projekt im Netz gefunden: eine offene Anleitung für ein Schachbrett, das die Figuren selbst zieht. Ich habe die Teile bei AliExpress bestellt und angefangen, die Anleitung nachzubauen. Je weiter ich kam, desto klarer wurde, dass sie unvollständig war. Niemand in den Kommentaren hatte es geschafft, und der Autor gab selbst Fehler zu, die er nie korrigiert hat. Ein paar Stellen konnten so nicht funktionieren.',
+          text: 'Im zweiten Studienjahr habe ich das Projekt im Netz gefunden: eine offene Anleitung für ein Schachbrett, das die Figuren selbst zieht. Ich habe die Teile bei AliExpress und bei Leroy Merlin bestellt und angefangen, die Anleitung nachzubauen. Je weiter ich kam, desto klarer wurde, dass sie unvollständig war. Niemand in den Kommentaren hatte es geschafft, und der Autor gab selbst Fehler zu, die er nie korrigiert hat. Ein paar Stellen konnten so nicht funktionieren.',
         },
         {
           when: 'Sommer 2023',
@@ -315,7 +315,7 @@ export const content: Record<Lang, Copy> = {
         {
           when: 'April 2025',
           title: 'Zwei Werkzeuge aus dem Praktikum',
-          text: 'Im Praktikum bei Seaquenz habe ich ein Bilderkennungsmodell trainiert und eine Platine entworfen. Beides wollte ich hier einsetzen: Die Kamera sollte die Stellung erkennen, die eigene Platine das Kabelgewirr ersetzen. Ich habe eine Traverse aus PLA und Aluminium gebaut, die Kamera daran aufgehängt, die Platine entworfen und bestellt.',
+          text: 'Im Praktikum bei Seaquenz habe ich ein Bilderkennungsmodell trainiert und eine Platine entworfen. Beides wollte ich hier einsetzen: Die Kamera sollte die Stellung erkennen, die eigene Platine das Kabelgewirr ersetzen. Ich habe auch den Arduino Nano durch einen Raspberry Pi Zero 2W ersetzt, damit die Bilderkennung lokal laufen konnte. Ich habe eine Traverse aus PLA und Aluminium gebaut, die Kamera daran aufgehängt, die Platine entworfen und bestellt. Nach vielen Tests war klar: Auflösung und Training der Kamera waren schwieriger als gedacht, also habe ich es dabei belassen.',
           photos: [
             {
               src: '/img/chess-gantry.webp',
@@ -332,7 +332,7 @@ export const content: Record<Lang, Copy> = {
         {
           when: 'Sommer 2025',
           title: 'Ein Jahr Pause',
-          text: 'Dann bin ich für ein Jahr nach Deutschland gegangen. Die Platine war bestellt, die Traverse stand, die Kamera hing – und das Projekt blieb ein Jahr lang genauso stehen.',
+          text: 'Dann bin ich für ein Jahr nach Deutschland gegangen. Die Platine war bestellt, die Traverse stand, die Kamera hing, und das Projekt blieb ein Jahr lang genauso stehen.',
         },
         {
           when: 'Dezember 2026',
@@ -492,19 +492,19 @@ export const content: Record<Lang, Copy> = {
       kicker: 'Own project',
       title: 'Chess machine',
       intro:
-        "Since January 2023 I've been building a machine that moves chess pieces by itself: two stepper motors, an electromagnet and a board I designed myself. It isn't finished yet. This is how it got here, detours included.",
+        "Since January 2023 I've been building a machine that moves chess pieces by itself. This is how it got here, detours included.",
       figuresLabel: 'The board',
       figures: CHESS_IMAGES_EN,
       entries: [
         {
           when: 'January 2023',
           title: 'The start',
-          text: "In my second year at university I found the project online: an open guide for a chessboard that moves the pieces by itself. I ordered the parts on AliExpress and started rebuilding the guide. The further I got, the clearer it was that the guide was incomplete. Nobody in the comments had got it working, and the author admitted to bugs he never fixed. Some parts simply couldn't work the way they were drawn.",
+          text: "In my second year at university I found the project online: an open guide for a chessboard that moves the pieces by itself. I ordered the parts on AliExpress and at Leroy Merlin and started rebuilding the guide. The further I got, the clearer it was that the guide was incomplete. Nobody in the comments had got it working, and the author admitted to bugs he never fixed. Some parts simply couldn't work the way they were drawn.",
         },
         {
           when: 'Summer 2023',
           title: 'First build, first stop',
-          text: "The first version sat on a green board, everything soldered by hand. The wiring was a mess. I started with the hall matrix — the sensors through multiplexers — and it didn't work. I took the sensors out again and left the project alone for a while.",
+          text: "The first version sat on a green board, everything soldered by hand. The wiring was a mess. I started with the hall matrix, the sensors through multiplexers, and it didn't work. I took the sensors out again and left the project alone for a while.",
           photos: [
             {
               src: '/img/chess-matrix.webp',
@@ -521,7 +521,7 @@ export const content: Record<Lang, Copy> = {
         {
           when: 'April 2025',
           title: 'Two tools from the internship',
-          text: 'At Seaquenz I trained an image-recognition model and designed a board. I wanted to use both here: the camera to read the position, my own board to replace the wiring. I built a gantry from PLA and aluminium, hung the camera on it, then designed and ordered the board.',
+          text: 'At Seaquenz I trained an image-recognition model and designed a board. I wanted to use both here: the camera to read the position, my own board to replace the wiring. I also swapped the Arduino Nano for a Raspberry Pi Zero 2W so the recognition could run locally. I built a gantry from PLA and aluminium, hung the camera on it, then designed and ordered the board. After a lot of testing it was clear that resolution and camera training were harder than expected, so I left it there.',
           photos: [
             {
               src: '/img/chess-gantry.webp',
@@ -538,7 +538,7 @@ export const content: Record<Lang, Copy> = {
         {
           when: 'Summer 2025',
           title: 'A year on hold',
-          text: 'Then I left for a year in Germany. The board was ordered, the gantry was standing, the camera was hanging — and the project stayed exactly like that for a year.',
+          text: 'Then I left for a year in Germany. The board was ordered, the gantry was standing, the camera was hanging, and the project stayed exactly like that for a year.',
         },
         {
           when: 'December 2026',
