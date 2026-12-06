@@ -7,13 +7,13 @@
  *   privado/videos.json                   IDs de YouTube
  *   privado/.intern-pass                  contraseña (NO se sube nunca)
  *
- *   ->  public/intern/vault.bin           AES-256-GCM, sin la contraseña no se
+ *   ->  public/intern-xytva/vault.bin     AES-256-GCM, sin la contraseña no se
  *                                         puede sacar absolutamente nada
  *
  * La contraseña no aparece en el código ni en el repositorio: solo se usa aquí
  * para cifrar y en el navegador para descifrar.
  */
-import { createCipheriv, pbkdf2Sync, randomBytes } from 'node:crypto';
+import { createCipheriv, createHash, pbkdf2Sync, randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -87,6 +87,20 @@ const metaLen = Buffer.alloc(4);
 metaLen.writeUInt32BE(metaBuf.length, 0);
 const container = Buffer.concat([metaLen, metaBuf, ...parts]);
 
+// --- si nada ha cambiado, no se toca el archivo -------------------------
+// El cifrado usa sal e IV nuevos en cada pasada, así que sin esta comprobación
+// el vault.bin cambiaría en cada build y ensuciaría todos los commits.
+const digest = createHash('sha256').update(password).update(container).digest('hex');
+const digestFile = join(priv, '.vault-digest');
+if (
+  existsSync(outFile) &&
+  existsSync(digestFile) &&
+  readFileSync(digestFile, 'utf8').trim() === digest
+) {
+  console.log('[vault] sin cambios, se mantiene el vault anterior');
+  process.exit(0);
+}
+
 // --- cifrado ------------------------------------------------------------
 const salt = randomBytes(16);
 const iv = randomBytes(12);
@@ -106,6 +120,7 @@ header[11] = 0;
 
 mkdirSync(outDir, { recursive: true });
 writeFileSync(outFile, Buffer.concat([header, salt, iv, tag, ciphertext]));
+writeFileSync(digestFile, digest);
 
 console.log(
   `[vault] ${photos.length} fotos, ${documents.length} documento(s), ${videos.length} vídeo(s) ` +

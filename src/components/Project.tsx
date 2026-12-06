@@ -1,6 +1,7 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import type { Copy } from '../content';
 import { asset } from '../asset';
+import Lightbox from './Lightbox';
 
 export default function Project({ t }: { t: Copy['project'] }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -13,22 +14,6 @@ export default function Project({ t }: { t: Copy['project'] }) {
     '--spread-rest': `${(100 / maxAbs).toFixed(2)}%`,
     '--spread-hover': `${(118 / maxAbs).toFixed(2)}%`,
   } as CSSProperties;
-
-  useEffect(() => {
-    if (open === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(null);
-      if (e.key === 'ArrowRight') setOpen((i) => (i === null ? i : (i + 1) % total));
-      if (e.key === 'ArrowLeft')
-        setOpen((i) => (i === null ? i : (i - 1 + total) % total));
-    };
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', onKey);
-    return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', onKey);
-    };
-  }, [open, total]);
 
   return (
     <section id="project" className="section" data-reveal>
@@ -69,55 +54,7 @@ export default function Project({ t }: { t: Copy['project'] }) {
         </div>
       </div>
 
-      {open !== null && (
-        <div
-          className="lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={t.title}
-          onClick={() => setOpen(null)}
-        >
-          <button
-            type="button"
-            className="lightbox-close"
-            onClick={() => setOpen(null)}
-            aria-label="Close"
-          >
-            ×
-          </button>
-          <button
-            type="button"
-            className="lightbox-nav prev"
-            onClick={(e) => {
-              e.stopPropagation();
-              setOpen((open - 1 + total) % total);
-            }}
-            aria-label="Previous"
-          >
-            ←
-          </button>
-          <figure className="lightbox-figure" onClick={(e) => e.stopPropagation()}>
-            <img src={asset(t.images[open].src)} alt={t.images[open].alt} />
-            <figcaption>
-              <span>{t.images[open].caption}</span>
-              <span className="lightbox-count">
-                {open + 1} / {total}
-              </span>
-            </figcaption>
-          </figure>
-          <button
-            type="button"
-            className="lightbox-nav next"
-            onClick={(e) => {
-              e.stopPropagation();
-              setOpen((open + 1) % total);
-            }}
-            aria-label="Next"
-          >
-            →
-          </button>
-        </div>
-      )}
+      <Lightbox images={t.images} index={open} label={t.title} onChange={setOpen} />
     </section>
   );
 }

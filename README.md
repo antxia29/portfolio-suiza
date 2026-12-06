@@ -15,7 +15,7 @@ intern-xytva/index.html          entrada de la página protegida (noindex)
 
 src/content.ts             TODO el texto DE/EN y los datos reales
 src/App.tsx                idioma (localStorage), cabecera y secciones
-src/components/            Hero, About, Experience, Project, Education, Skills, Contacto
+src/components/            Hero, About, Experience, Project, Chess, Education, Skills, Contacto, Lightbox
 src/styles.css             estilos de la web
 src/fonts.css              @font-face de las fuentes locales (sin hotlinks)
 src/asset.ts               prefijo de rutas para que funcione en subcarpeta

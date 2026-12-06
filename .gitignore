@@ -16,3 +16,9 @@ Ikerlan/
 
 # Material privado de /intern (se publica solo cifrado en public/intern/vault.bin)
 privado/
+
+# Originales de las fotos del proyecto de ajedrez (solo se publican las de public/img)
+Chess/
+
+# Fotos originales de los proyectos (se publican solo las copias de public/img)
+proyectos variados/

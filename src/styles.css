@@ -478,6 +478,177 @@ button {
   right: 26px;
 }
 
+/* ===== Proyecto Schach: línea de tiempo ===== */
+.tl {
+  --tl-w: 132px;
+  list-style: none;
+  position: relative;
+  margin: 44px 0 0;
+}
+.tl-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--tl-w) minmax(0, 1fr);
+  padding-bottom: 30px;
+}
+.tl-item:last-child {
+  padding-bottom: 0;
+}
+/* El hilo va de cuadradito en cuadradito: por eso llega 6px más allá del
+   elemento y el último tramo se queda sin línea. */
+.tl-item::after {
+  content: '';
+  position: absolute;
+  left: var(--tl-w);
+  top: 0;
+  bottom: -6px;
+  width: 1px;
+  background: var(--line);
+}
+.tl-item:first-child::after {
+  top: 10px;
+}
+.tl-item:last-child::after {
+  content: none;
+}
+.tl-item::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: var(--tl-w);
+  top: 6px;
+  width: 7px;
+  height: 7px;
+  margin-left: -3px;
+  background: var(--bg);
+  border: 1px solid var(--ink);
+}
+.tl-when {
+  padding-right: 26px;
+  padding-top: 1px;
+  text-align: right;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.tl-body {
+  padding-left: 26px;
+}
+.tl-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  margin-bottom: 5px;
+}
+.tl-body p {
+  font-size: 14.5px;
+  line-height: 1.62;
+  margin-bottom: 0;
+  max-width: 560px;
+}
+.tl-item.is-next .tl-when {
+  color: var(--accent);
+}
+.tl-item.is-next::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Fotos dentro de la línea de tiempo */
+.tl-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 560px;
+  margin-top: 18px;
+}
+.tl-photo {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.tl-photo img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  transition: border-color 0.25s ease, transform 0.3s ease;
+}
+.tl-photo:hover img {
+  border-color: var(--ink);
+  transform: translateY(-3px);
+}
+.tl-photo-caption {
+  display: block;
+  padding-top: 7px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* Figuras de la placa */
+.chess-figs {
+  margin-top: 52px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.chess-figs-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.chess-figs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+.chess-fig {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.chess-fig img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid var(--line);
+  transition: border-color 0.25s ease, transform 0.3s ease;
+}
+.chess-fig:hover img {
+  border-color: var(--ink);
+  transform: translateY(-3px);
+}
+.chess-fig-caption {
+  display: block;
+  padding-top: 9px;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
 /* ===== Educación ===== */
 .edu {
   display: flex;
@@ -670,9 +841,71 @@ button {
     flex-basis: 76px;
     height: 40px;
   }
+  .tl {
+    --tl-w: 92px;
+    margin-top: 32px;
+  }
+  .tl-when {
+    padding-right: 12px;
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+  }
+  .tl-body {
+    padding-left: 16px;
+  }
+  .chess-figs {
+    margin-top: 36px;
+  }
+  .chess-fig img {
+    height: 200px;
+  }
   .footer .container {
     flex-direction: column;
     gap: 6px;
+  }
+}
+
+@media (max-width: 640px) {
+  .chess-figs-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .chess-fig img {
+    height: auto;
+  }
+  /* En pantalla estrecha la fecha va encima del título: si no, la columna
+     de fechas se come la mitad del ancho del texto. */
+  .tl-item {
+    grid-template-columns: 1fr;
+    padding-left: 18px;
+  }
+  .tl-item::before,
+  .tl-item::after {
+    left: 3px;
+  }
+  .tl-when {
+    padding: 0 0 4px;
+    text-align: left;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+  .tl-body {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .tl-photos {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1080px) {
+  .nav {
+    gap: 18px;
+  }
+  .nav a {
+    font-size: 12.5px;
   }
 }
 
