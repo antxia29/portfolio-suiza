@@ -7,7 +7,6 @@ interface Props {
   onOpen: (index: number) => void;
   fit?: 'cover' | 'contain';
   bleed?: boolean;
-  small?: boolean;
 }
 
 /**
@@ -16,7 +15,7 @@ interface Props {
  * se abre sin moverse de sitio (si se moviera al centro, el ratón dejaría de
  * estar encima y entraría en un bucle de abrir y cerrar).
  */
-export default function Coverflow({ images, onOpen, fit = 'cover', bleed, small }: Props) {
+export default function Coverflow({ images, onOpen, fit = 'cover', bleed }: Props) {
   const total = images.length;
   const mid = (total - 1) / 2;
   // El abanico se ajusta al número de fotos para que las de los extremos no se
@@ -30,7 +29,7 @@ export default function Coverflow({ images, onOpen, fit = 'cover', bleed, small 
 
   return (
     <div
-      className={`cf${bleed ? ' cf--bleed' : ''}${small ? ' cf--sm' : ''}${
+      className={`cf${bleed ? ' cf--bleed' : ''}${
         fit === 'contain' ? ' cf--contain' : ''
       }`}
       style={spread}

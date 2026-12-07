@@ -473,10 +473,6 @@ button {
   width: calc(100% + 158px);
   margin-left: -158px;
 }
-.cf--sm {
-  height: 250px;
-  margin-top: 26px;
-}
 .cf-card {
   position: absolute;
   width: 35%;
@@ -495,9 +491,6 @@ button {
   transform-style: preserve-3d;
   transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
     filter 0.4s ease, box-shadow 0.4s ease;
-}
-.cf--sm .cf-card {
-  width: 30%;
 }
 .cf:hover .cf-card {
   transform: translateX(calc(var(--offset) * var(--spread-hover, 70%)))
@@ -1004,7 +997,6 @@ button {
   /* El abanico se convierte en rejilla para que las fotos se vean enteras */
   .cf,
   .cf--bleed,
-  .cf--sm,
   .chess-figs .cf {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1015,7 +1007,6 @@ button {
     perspective: none;
   }
   .cf-card,
-  .cf--sm .cf-card,
   .chess-figs .cf-card {
     position: static;
     width: auto;
