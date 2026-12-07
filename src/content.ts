@@ -259,7 +259,7 @@ export const content: Record<Lang, Copy> = {
           ],
           link: {
             label: 'Funkstrecke und VPN',
-            text: 'Zuerst lief die Verbindung über 433-MHz-Funk, mit sehr kurzer Reichweite. Danach kam ein 4G-HAT auf einem Raspberry Pi, und die Drohne hing per VPN am Server der Firma. Damit konnte ich den Flug vom Handy aus verfolgen oder aus dem Büro zusehen, während draußen jemand flog. Die Telemetrie lief über dieselbe Leitung wie das Netz im Büro.',
+            text: 'Zuerst lief die Verbindung über 433-MHz-Funk, mit sehr kurzer Reichweite. Danach kam ein 4G-HAT auf einem Raspberry Pi, und die Drohne hing per VPN am Server der Firma. Damit konnte ich den Flug vom Handy aus verfolgen oder aus dem Büro zusehen, während andere draußen flogen. Die Telemetrie lief über dieselbe Leitung wie das Netz im Büro.',
             images: [
               {
                 src: '/img/sea-433.webp',
@@ -539,7 +539,7 @@ export const content: Record<Lang, Copy> = {
           ],
           link: {
             label: 'Radio link and VPN',
-            text: 'At first the link ran over 433 MHz radio, with very short range. Then came a 4G HAT on a Raspberry Pi, and the drone sat on the company server over VPN. That way I could follow the flight from my phone or watch from the office while someone flew outside. Telemetry ran over the same connection as the office network.',
+            text: 'At first the link ran over 433 MHz radio, with very short range. Then came a 4G HAT on a Raspberry Pi, and the drone was connected to the company server over VPN. That way I could follow the flight from my phone or watch from the office while someone else was flying. Telemetry ran over the same link as the office network.',
             images: [
               {
                 src: '/img/sea-433.webp',
