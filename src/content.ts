@@ -5,9 +5,12 @@ export interface ExperienceItem {
   org: string;
   period: string;
   bullets: string[];
+  note?: string;
   logo?: string;
   logoAlt?: string;
   images?: ProjectImage[];
+  mosaic?: ProjectImage[];
+  mosaicLabel?: string;
 }
 
 export interface EducationItem {
@@ -248,9 +251,32 @@ export const content: Record<Lang, Copy> = {
           logo: '/img/logo-seaquenz.png',
           logoAlt: 'Logo von Seaquenz',
           bullets: [
-            '4G-Übertragung von Video und Telemetrie umgesetzt',
-            'LiDAR integriert',
-            'KI-Modelle auf NVIDIA Jetson deployt',
+            'KI-Modelle auf der NVIDIA Jetson deployt und später in einen eigenen Cloud-Server verlagert',
+            'Video und Telemetrie zuerst über 433-MHz-Funk, dann über 4G mit einem HAT auf dem Raspberry Pi übertragen',
+            'LiDAR 360 integriert und die Auswertung in die Kameransicht der Bodenstation gelegt, sodass alles ohne Mission Planner läuft',
+          ],
+          mosaicLabel: 'Funk, LiDAR und KI',
+          mosaic: [
+            {
+              src: '/img/sea-433.webp',
+              alt: 'Zwei 433-MHz-Funkmodule mit Antennen und Kabeln',
+              caption: 'Vorher: 433-MHz-Funk, sehr kurze Reichweite',
+            },
+            {
+              src: '/img/sea-4g-hat.webp',
+              alt: '4G-HAT mit SIM7600-Modul auf einem Raspberry Pi',
+              caption: 'Danach: 4G-HAT auf dem Raspberry Pi',
+            },
+            {
+              src: '/img/sea-lidar.webp',
+              alt: 'Polardiagramm des 360-Grad-LiDAR mit Entfernungsringen',
+              caption: 'LiDAR 360 in der Bodenstation',
+            },
+            {
+              src: '/img/sea-ai-thermal.webp',
+              alt: 'Bodenstation mit Kamerabild und Wärmebild, in dem Objekte als hot markiert sind',
+              caption: 'KI-Erkennung im Wärmebild',
+            },
           ],
         },
         {
@@ -260,11 +286,35 @@ export const content: Record<Lang, Copy> = {
           logo: '/img/logo-seaquenz.png',
           logoAlt: 'Logo von Seaquenz',
           bullets: [
-            'Konzeption und Integration der elektronischen Systeme eines von Grund auf neu gebauten UAV',
-            'Aufbau und Test der Elektronik von Anfang an',
+            'Elektronische Systeme eines von Grund auf neu gebauten UAV konzipiert, aufgebaut und getestet',
+            'Flugtests, Logauswertung und Autotune in Mission Planner',
             'Eigene Platine für Stromversorgung und Motorsteuerung entworfen und fertigen lassen',
           ],
+          note: 'Das UAV war ein Tailsitter: Start und Landung wie ein Quadrocopter, dann die Transition in den Starrflügelflug. Weil der Rahmen im Haus entstanden ist, gab es keine fertigen Reglerparameter. Ich habe alle PID-Regler von Hand eingestellt; ohne das Tuning war es weder stabil noch schaffte es die Transition.',
           images: IMAGES_DE,
+          mosaicLabel: 'PID-Tuning und Flugtests',
+          mosaic: [
+            {
+              src: '/img/pid-oscillation.webp',
+              alt: 'Logkurven mit stark schwingenden Regelgrößen direkt nach dem Arming',
+              caption: 'Vor dem Tuning: Schwingen',
+            },
+            {
+              src: '/img/pid-response.webp',
+              alt: 'Soll- und Istkurven von Roll und Pitch, die nach dem Tuning sauber folgen',
+              caption: 'Roll und Pitch folgen dem Sollwert',
+            },
+            {
+              src: '/img/pid-transition.webp',
+              alt: 'Fahrtkurve eines Flugs mit den Markierungen Transition FW done und Transition VTOL done',
+              caption: 'Transition: Fahrt aufbauen, dann Starrflügel',
+            },
+            {
+              src: '/img/pid-autotune.webp',
+              alt: 'Logkurven mit Motorausgängen und der Markierung Started autotune',
+              caption: 'Autotune und Motorausgänge',
+            },
+          ],
         },
       ],
     },
@@ -312,6 +362,16 @@ export const content: Record<Lang, Copy> = {
               src: '/img/chess-rig.webp',
               alt: 'Blick in den Aufbau: Traverse oben, grüne Platine mit drei Treibermodulen und ein Kabelknäuel',
               caption: 'Aufbau mit Treibern und Kabeln',
+            },
+            {
+              src: '/img/chess-vision-board.webp',
+              alt: 'Schachbrett mit erkanntem Rand und aufgespanntem Raster samt Koordinaten',
+              caption: 'Brett und Raster mit der Kamera erkannt',
+            },
+            {
+              src: '/img/chess-vision-move.webp',
+              alt: 'Zwei Brettstellungen mit erkannten Figuren und dem markierten Zug von g6 nach h7',
+              caption: 'Zug erkannt: g6 nach h7',
             },
           ],
         },
@@ -446,9 +506,32 @@ export const content: Record<Lang, Copy> = {
           logo: '/img/logo-seaquenz.png',
           logoAlt: 'Seaquenz logo',
           bullets: [
-            'Implemented 4G video and telemetry transmission',
-            'Integrated LiDAR',
-            'Deployed AI models on NVIDIA Jetson',
+            'Deployed AI models on the NVIDIA Jetson and later moved them to an in-house cloud server',
+            'Video and telemetry first over 433 MHz radio, then over 4G with a HAT on a Raspberry Pi',
+            'Integrated the 360 LiDAR and put its readout into the ground station camera view, so everything runs outside Mission Planner',
+          ],
+          mosaicLabel: 'Radio, LiDAR and AI',
+          mosaic: [
+            {
+              src: '/img/sea-433.webp',
+              alt: 'Two 433 MHz radio modules with antennas and cables',
+              caption: 'Before: 433 MHz radio, very short range',
+            },
+            {
+              src: '/img/sea-4g-hat.webp',
+              alt: '4G HAT with a SIM7600 module on a Raspberry Pi',
+              caption: 'After: 4G HAT on the Raspberry Pi',
+            },
+            {
+              src: '/img/sea-lidar.webp',
+              alt: 'Polar plot of the 360-degree LiDAR with range rings',
+              caption: '360 LiDAR in the ground station',
+            },
+            {
+              src: '/img/sea-ai-thermal.webp',
+              alt: 'Ground station with camera feed and thermal image, objects marked as hot',
+              caption: 'AI detection on the thermal feed',
+            },
           ],
         },
         {
@@ -458,11 +541,35 @@ export const content: Record<Lang, Copy> = {
           logo: '/img/logo-seaquenz.png',
           logoAlt: 'Seaquenz logo',
           bullets: [
-            'Designed and integrated the electronics of a UAV built from scratch',
-            'Built and tested the electronics from the ground up',
+            'Designed, built and tested the electronics of a UAV built from scratch',
+            'Flight tests, log analysis and autotune in Mission Planner',
             'Designed my own board for power supply and motor control and had it manufactured',
           ],
+          note: 'The aircraft was a tailsitter: take-off and landing like a quadcopter, then a transition into fixed-wing flight. Because the frame was built in-house, there were no ready-made controller parameters. I tuned every PID loop by hand; without that tuning it was neither stable nor able to transition.',
           images: IMAGES_EN,
+          mosaicLabel: 'PID tuning and flight tests',
+          mosaic: [
+            {
+              src: '/img/pid-oscillation.webp',
+              alt: 'Log curves with strongly oscillating control values right after arming',
+              caption: 'Before tuning: oscillation',
+            },
+            {
+              src: '/img/pid-response.webp',
+              alt: 'Roll and pitch target and actual curves following cleanly after tuning',
+              caption: 'Roll and pitch follow the target',
+            },
+            {
+              src: '/img/pid-transition.webp',
+              alt: 'Airspeed curve from a flight marked Transition FW done and Transition VTOL done',
+              caption: 'Transition: build up speed, then fixed wing',
+            },
+            {
+              src: '/img/pid-autotune.webp',
+              alt: 'Log curves with motor outputs and the Started autotune marker',
+              caption: 'Autotune and motor outputs',
+            },
+          ],
         },
       ],
     },
@@ -510,6 +617,16 @@ export const content: Record<Lang, Copy> = {
               src: '/img/chess-rig.webp',
               alt: 'Inside the build: gantry on top, green board with three driver modules and a pile of wiring',
               caption: 'Build with drivers and wiring',
+            },
+            {
+              src: '/img/chess-vision-board.webp',
+              alt: 'Chessboard with the detected outline and an overlaid grid with coordinates',
+              caption: 'Board and grid detected by the camera',
+            },
+            {
+              src: '/img/chess-vision-move.webp',
+              alt: 'Two board positions with detected pieces and the move from g6 to h7 marked',
+              caption: 'Move detected: g6 to h7',
             },
           ],
         },

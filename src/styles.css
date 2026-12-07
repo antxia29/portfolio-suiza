@@ -343,6 +343,59 @@ button {
   transform: scale(1.05);
 }
 
+/* Nota y mosaico de capturas dentro de la experiencia */
+.exp-note {
+  max-width: 60ch;
+  margin-top: 16px;
+  padding-left: 16px;
+  border-left: 1px solid var(--accent);
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.exp-mosaic-wrap {
+  margin-top: 18px;
+}
+.exp-mosaic-label {
+  display: block;
+  margin-bottom: 9px;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.exp-mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-items: start;
+}
+.exp-mosaic-col {
+  display: grid;
+  gap: 8px;
+}
+.exp-mosaic-item {
+  padding: 0;
+  border: 1px solid var(--line);
+  background: #0d0d0d;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.25s ease;
+}
+.exp-mosaic-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: opacity 0.25s ease;
+}
+.exp-mosaic-item:hover {
+  border-color: var(--ink);
+}
+.exp-mosaic-item:hover img {
+  opacity: 0.88;
+}
+
 /* ===== Lightbox ===== */
 .lightbox {
   position: fixed;
@@ -514,8 +567,7 @@ button {
 }
 .tl-photo img {
   width: 100%;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
+  height: auto;
   border: 1px solid var(--line);
   transition: border-color 0.25s ease, transform 0.3s ease;
 }

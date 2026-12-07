@@ -43,6 +43,7 @@ export default function Experience({ t }: { t: Copy['experience'] }) {
                     ))}
                   </ul>
                 )}
+                {item.note && <p className="exp-note">{item.note}</p>}
                 {item.images && item.images.length > 0 && (
                   <div className="exp-gallery">
                     {item.images.map((img, j) => (
@@ -56,6 +57,32 @@ export default function Experience({ t }: { t: Copy['experience'] }) {
                         <img src={asset(img.src)} alt={img.alt} loading="lazy" />
                       </button>
                     ))}
+                  </div>
+                )}
+                {item.mosaic && item.mosaic.length > 0 && (
+                  <div className="exp-mosaic-wrap">
+                    {item.mosaicLabel && (
+                      <span className="exp-mosaic-label">{item.mosaicLabel}</span>
+                    )}
+                    <div className="exp-mosaic">
+                      {[0, 1].map((col) => (
+                        <div className="exp-mosaic-col" key={col}>
+                          {item.mosaic!
+                            .filter((_, j) => j % 2 === col)
+                            .map((img, k) => (
+                              <button
+                                type="button"
+                                className="exp-mosaic-item"
+                                key={img.src}
+                                onClick={() => setViewer({ images: item.mosaic!, index: col + k * 2 })}
+                                aria-label={img.caption}
+                              >
+                                <img src={asset(img.src)} alt={img.alt} loading="lazy" />
+                              </button>
+                            ))}
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 )}
               </div>

@@ -66,6 +66,7 @@ const expHtml = t.experience.items
         <span class="period">${esc(it.period)}</span>
       </div>
       <div class="org">${esc(it.org)}</div>
+      ${it.note ? `<p class="note">${esc(it.note)}</p>` : ''}
       <ul>${it.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
     </div>`
   )
@@ -151,6 +152,7 @@ const html = `<!DOCTYPE html>
   .item-head { display:flex; justify-content:space-between; align-items:baseline; gap:4mm; }
   h3 { font-family:'Space Grotesk'; font-size:9pt; font-weight:600; letter-spacing:-.01em; }
   .org { font-size:7.8pt; color:#5f5f5a; margin-top:.6mm; }
+  .note { font-size:7.8pt; color:#3a3a37; margin:1.4mm 0 .6mm; max-width:82mm; }
   .period { font-size:7.2pt; color:#5f5f5a; white-space:nowrap; }
   ul { list-style:none; margin-top:1.6mm; }
   ul li { position:relative; padding-left:3.6mm; margin-bottom:.9mm; color:#3a3a37; }
