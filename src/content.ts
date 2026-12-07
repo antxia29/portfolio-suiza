@@ -7,6 +7,7 @@ export interface ExperienceItem {
   bullets: string[];
   logo?: string;
   logoAlt?: string;
+  images?: ProjectImage[];
 }
 
 export interface EducationItem {
@@ -41,14 +42,12 @@ export interface Copy {
   nav: {
     about: string;
     experience: string;
-    project: string;
     chess: string;
     education: string;
     skills: string;
     contact: string;
   };
   hero: {
-    badge: string;
     role: string;
     tagline: string;
     cta: string;
@@ -64,12 +63,6 @@ export interface Copy {
     kicker: string;
     title: string;
     items: ExperienceItem[];
-  };
-  project: {
-    kicker: string;
-    title: string;
-    intro: string;
-    images: ProjectImage[];
   };
   chess: {
     kicker: string;
@@ -210,17 +203,15 @@ export const content: Record<Lang, Copy> = {
     nav: {
       about: 'Über mich',
       experience: 'Erfahrung',
-      project: 'Projekt',
       chess: 'Schach',
       education: 'Ausbildung',
       skills: 'Kenntnisse',
       contact: 'Kontakt',
     },
     hero: {
-      badge: 'Portfolio · Schweiz',
       role: 'Student der Physik und Elektrotechnik',
       tagline:
-        'Ich baue und teste elektronische Systeme. Zurzeit im Praktikum bei einem Drohnenunternehmen.',
+        'Ich baue und teste elektronische Systeme. Zuletzt bei Seaquenz, einem Drohnenunternehmen.',
       cta: 'Kontakt aufnehmen',
       pdf: '/pablo-antxia-portfolio-de.pdf',
       pdfLabel: 'Kurzprofil als PDF',
@@ -230,7 +221,7 @@ export const content: Record<Lang, Copy> = {
       title: 'Kurz vorgestellt',
       paragraphs: [
         'Ich studiere Physik und Elektrotechnik im Doppelstudium an der Universidad del País Vasco (UPV/EHU). Ich bin neugierig und will verstehen, wie die Dinge funktionieren.',
-        'Ich arbeite methodisch, übernehme Verantwortung und lerne gern Neues dazu. Im Moment mache ich ein Praktikum bei Seaquenz, einem Unternehmen für Drohnen.',
+        'Ich arbeite methodisch, übernehme Verantwortung und lerne gern Neues dazu. Zuletzt habe ich bei Seaquenz, einem Unternehmen für Drohnen, an der Elektronik eines UAV gearbeitet.',
       ],
     },
     experience: {
@@ -271,16 +262,11 @@ export const content: Record<Lang, Copy> = {
           bullets: [
             'Konzeption und Integration der elektronischen Systeme eines von Grund auf neu gebauten UAV',
             'Aufbau und Test der Elektronik von Anfang an',
+            'Eigene Platine für Stromversorgung und Motorsteuerung entworfen und fertigen lassen',
           ],
+          images: IMAGES_DE,
         },
       ],
-    },
-    project: {
-      kicker: 'Projekt',
-      title: 'UAV-Elektronik',
-      intro:
-        'Für Seaquenz habe ich die Elektronik eines UAV von Grund auf mitgebaut: Stromversorgung, Motorsteuerung und die Platine selbst. Hier ein paar Einblicke.',
-      images: IMAGES_DE,
     },
     chess: {
       kicker: 'Eigenes Projekt',
@@ -354,8 +340,7 @@ export const content: Record<Lang, Copy> = {
         {
           school: 'Universidad del País Vasco (UPV/EHU)',
           degree: 'Doppelstudium Physik und Elektrotechnik',
-          period: '2022 – heute',
-          note: '4. Jahr',
+          period: '2022 – Juli 2027',
           logo: '/img/logo-upvehu.svg',
           logoAlt: 'Logo der Universidad del País Vasco',
         },
@@ -416,17 +401,15 @@ export const content: Record<Lang, Copy> = {
     nav: {
       about: 'About',
       experience: 'Experience',
-      project: 'Project',
       chess: 'Chess',
       education: 'Education',
       skills: 'Skills',
       contact: 'Contact',
     },
     hero: {
-      badge: 'Portfolio · Switzerland',
       role: 'Physics and Electrical Engineering student',
       tagline:
-        'I build and test electronic systems. Currently interning at a drone company.',
+        'I build and test electronic systems. Most recently at Seaquenz, a drone company.',
       cta: 'Get in touch',
       pdf: '/pablo-antxia-portfolio-en.pdf',
       pdfLabel: 'One-page profile (PDF)',
@@ -436,7 +419,7 @@ export const content: Record<Lang, Copy> = {
       title: 'A quick intro',
       paragraphs: [
         "I'm studying Physics and Electrical Engineering at the University of the Basque Country (UPV/EHU). I'm curious and like to understand how things work.",
-        "I work methodically, take responsibility and I'm always happy to learn something new. Right now I'm interning at Seaquenz, a drone company.",
+        "I work methodically, take responsibility and I'm always happy to learn something new. Most recently I worked at Seaquenz, a drone company, on the electronics of a UAV.",
       ],
     },
     experience: {
@@ -477,16 +460,11 @@ export const content: Record<Lang, Copy> = {
           bullets: [
             'Designed and integrated the electronics of a UAV built from scratch',
             'Built and tested the electronics from the ground up',
+            'Designed my own board for power supply and motor control and had it manufactured',
           ],
+          images: IMAGES_EN,
         },
       ],
-    },
-    project: {
-      kicker: 'Project',
-      title: 'UAV electronics',
-      intro:
-        'At Seaquenz I helped build the electronics of a UAV from scratch: power supply, motor control and the board itself. Here are a few glimpses.',
-      images: IMAGES_EN,
     },
     chess: {
       kicker: 'Own project',
@@ -560,8 +538,7 @@ export const content: Record<Lang, Copy> = {
         {
           school: 'University of the Basque Country (UPV/EHU)',
           degree: 'Double degree in Physics and Electrical Engineering',
-          period: '2022 – present',
-          note: '4th year',
+          period: '2022 – July 2027',
           logo: '/img/logo-upvehu.svg',
           logoAlt: 'University of the Basque Country logo',
         },

@@ -6,7 +6,7 @@ export default function Education({ t }: { t: Copy['education'] }) {
     <section id="education" className="section" data-reveal>
       <div className="container section-grid">
         <div className="section-head">
-          <span className="section-num">05</span>
+          <span className="section-num">04</span>
           <div className="section-kicker">{t.kicker}</div>
         </div>
         <div className="section-body">

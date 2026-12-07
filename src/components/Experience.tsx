@@ -1,7 +1,20 @@
-import type { Copy } from '../content';
+import { useCallback, useState } from 'react';
+import type { Copy, ProjectImage } from '../content';
 import { asset } from '../asset';
+import Lightbox from './Lightbox';
+
+interface Viewer {
+  images: ProjectImage[];
+  index: number;
+}
 
 export default function Experience({ t }: { t: Copy['experience'] }) {
+  const [viewer, setViewer] = useState<Viewer | null>(null);
+
+  const handleChange = useCallback((index: number | null) => {
+    setViewer((v) => (v === null || index === null ? null : { ...v, index }));
+  }, []);
+
   return (
     <section id="experience" className="section" data-reveal>
       <div className="container section-grid">
@@ -30,11 +43,33 @@ export default function Experience({ t }: { t: Copy['experience'] }) {
                     ))}
                   </ul>
                 )}
+                {item.images && item.images.length > 0 && (
+                  <div className="exp-gallery">
+                    {item.images.map((img, j) => (
+                      <button
+                        type="button"
+                        className="exp-thumb"
+                        key={img.src}
+                        onClick={() => setViewer({ images: item.images!, index: j })}
+                        aria-label={img.caption}
+                      >
+                        <img src={asset(img.src)} alt={img.alt} loading="lazy" />
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           ))}
         </div>
       </div>
+
+      <Lightbox
+        images={viewer?.images ?? []}
+        index={viewer?.index ?? null}
+        label={t.title}
+        onChange={handleChange}
+      />
     </section>
   );
 }

@@ -3,7 +3,6 @@ import { content, type Lang } from './content';
 import Hero from './components/Hero';
 import About from './components/About';
 import Experience from './components/Experience';
-import Project from './components/Project';
 import Chess from './components/Chess';
 import Education from './components/Education';
 import Skills from './components/Skills';
@@ -38,7 +37,6 @@ export default function App() {
           <nav className="nav">
             <a href="#about">{t.nav.about}</a>
             <a href="#experience">{t.nav.experience}</a>
-            <a href="#project">{t.nav.project}</a>
             <a href="#chess">{t.nav.chess}</a>
             <a href="#education">{t.nav.education}</a>
             <a href="#skills">{t.nav.skills}</a>
@@ -70,7 +68,6 @@ export default function App() {
         <Hero t={t.hero} />
         <About t={t.about} />
         <Experience t={t.experience} />
-        <Project t={t.project} />
         <Chess t={t.chess} />
         <Education t={t.education} />
         <Skills t={t.skills} />

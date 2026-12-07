@@ -104,6 +104,10 @@ const skillsHtml = t.skills.groups
 
 const aboutHtml = t.about.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('');
 
+/* La foto de la placa pertenece al UAV que construyó en Seaquenz, así que el
+   pie sale del propio puesto de prácticas y no de una sección aparte. */
+const uav = t.experience.items.find((it) => it.images?.length) ?? t.experience.items[0];
+
 const html = `<!DOCTYPE html>
 <html lang="${lang}">
 <head>
@@ -126,7 +130,6 @@ const html = `<!DOCTYPE html>
   }
 
   header { border-bottom:1.4pt solid #0d0d0d; padding-bottom:5mm; margin-bottom:5.5mm; }
-  .badge { font-family:'Space Grotesk'; font-size:6.4pt; letter-spacing:.18em; text-transform:uppercase; color:#1d3bff; font-weight:600; }
   h1 { font-family:'Space Grotesk'; font-size:30pt; font-weight:600; letter-spacing:-.045em; line-height:.95; margin:2.5mm 0 1.5mm; }
   .role { font-family:'Space Grotesk'; font-size:10pt; font-weight:500; margin-bottom:3mm; }
   .contact { font-size:7.6pt; color:#5f5f5a; }
@@ -179,7 +182,6 @@ const html = `<!DOCTYPE html>
 </head>
 <body>
   <header>
-    <div class="badge">${esc(t.hero.badge)}</div>
     <h1>Pablo Antxia</h1>
     <div class="role">${esc(t.hero.role)}</div>
     <div class="contact">
@@ -198,10 +200,6 @@ const html = `<!DOCTYPE html>
         ${expHtml}
       </section>
       <section>
-        <h2>${esc(t.project.kicker)}</h2>
-        <p>${esc(t.project.intro)}</p>
-      </section>
-      <section>
         <h2>${esc(t.education.kicker)}</h2>
         ${eduHtml}
       </section>
@@ -211,7 +209,7 @@ const html = `<!DOCTYPE html>
       <div class="photo">
         <img src="${asset('img/pcb-3d.webp')}" alt="" />
       </div>
-      <div class="caption" style="margin-bottom:7mm">${esc(t.project.title)} · Seaquenz</div>
+      <div class="caption" style="margin-bottom:7mm">${esc(uav.role)} · ${esc(uav.org)}</div>
 
       <section>
         <h2>${esc(t.skills.kicker)}</h2>

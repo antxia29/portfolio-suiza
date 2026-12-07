@@ -5,7 +5,6 @@ export default function Hero({ t }: { t: Copy['hero'] }) {
   return (
     <section className="hero">
       <div className="container hero-inner">
-        <span className="hero-badge">{t.badge}</span>
         <h1>
           Pablo
           <br />

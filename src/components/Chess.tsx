@@ -19,7 +19,7 @@ export default function Chess({ t }: { t: Copy['chess'] }) {
     <section id="chess" className="section" data-reveal>
       <div className="container section-grid">
         <div className="section-head">
-          <span className="section-num">04</span>
+          <span className="section-num">03</span>
           <div className="section-kicker">{t.kicker}</div>
         </div>
         <div className="section-body">
