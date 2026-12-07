@@ -9,6 +9,9 @@ export interface ExperienceItem {
   logo?: string;
   logoAlt?: string;
   images?: ProjectImage[];
+  link?: { label: string; text: string; images: ProjectImage[] };
+  duo?: ProjectImage[];
+  duoLabel?: string;
   mosaic?: ProjectImage[];
   mosaicLabel?: string;
 }
@@ -252,21 +255,26 @@ export const content: Record<Lang, Copy> = {
           logoAlt: 'Logo von Seaquenz',
           bullets: [
             'KI-Modelle auf der NVIDIA Jetson deployt und später in einen eigenen Cloud-Server verlagert',
-            'Video und Telemetrie zuerst über 433-MHz-Funk, dann über 4G mit einem HAT auf dem Raspberry Pi übertragen',
             'LiDAR 360 integriert und die Auswertung in die Kameransicht der Bodenstation gelegt, sodass alles ohne Mission Planner läuft',
           ],
-          mosaicLabel: 'Funk, LiDAR und KI',
-          mosaic: [
-            {
-              src: '/img/sea-433.webp',
-              alt: 'Zwei 433-MHz-Funkmodule mit Antennen und Kabeln',
-              caption: 'Vorher: 433-MHz-Funk, sehr kurze Reichweite',
-            },
-            {
-              src: '/img/sea-4g-hat.webp',
-              alt: '4G-HAT mit SIM7600-Modul auf einem Raspberry Pi',
-              caption: 'Danach: 4G-HAT auf dem Raspberry Pi',
-            },
+          link: {
+            label: 'Funkstrecke und VPN',
+            text: 'Zuerst lief die Verbindung über 433-MHz-Funk, mit sehr kurzer Reichweite. Danach kam ein 4G-HAT auf einem Raspberry Pi, und die Drohne hing per VPN am Server der Firma. Damit konnte ich den Flug vom Handy aus verfolgen oder aus dem Büro zusehen, während draußen jemand flog. Die Telemetrie lief über dieselbe Leitung wie das Netz im Büro.',
+            images: [
+              {
+                src: '/img/sea-433.webp',
+                alt: 'Zwei 433-MHz-Funkmodule mit Antennen und Kabeln',
+                caption: 'Vorher: 433-MHz-Funk, kurze Reichweite',
+              },
+              {
+                src: '/img/sea-4g-hat.webp',
+                alt: '4G-HAT mit SIM7600-Modul auf einem Raspberry Pi',
+                caption: 'Danach: 4G-HAT auf dem Raspberry Pi',
+              },
+            ],
+          },
+          duoLabel: 'LiDAR und KI',
+          duo: [
             {
               src: '/img/sea-lidar.webp',
               alt: 'Polardiagramm des 360-Grad-LiDAR mit Entfernungsringen',
@@ -290,29 +298,49 @@ export const content: Record<Lang, Copy> = {
             'Flugtests, Logauswertung und Autotune in Mission Planner',
             'Eigene Platine für Stromversorgung und Motorsteuerung entworfen und fertigen lassen',
           ],
-          note: 'Das UAV war ein Tailsitter: Start und Landung wie ein Quadrocopter, dann die Transition in den Starrflügelflug. Weil der Rahmen im Haus entstanden ist, gab es keine fertigen Reglerparameter. Ich habe alle PID-Regler von Hand eingestellt; ohne das Tuning war es weder stabil noch schaffte es die Transition.',
+          note: 'Das UAV war ein Tailsitter: Start und Landung wie ein Quadrocopter, dann die Transition in den Starrflügelflug. Weil der Rahmen im Haus entstanden ist, gab es keine fertigen Reglerparameter. Ich habe alle PID-Regler von Hand eingestellt, Achse für Achse, mit Flugtests und Logauswertung in Mission Planner. Im Log sieht man sofort, ob eine Achse zu hart oder zu weich reagiert: Schwingen, Überschwingen oder ein Ausschlag genau beim Umschalten. Autotune hat die ersten Werte geliefert, den Rest habe ich über die Logs nachgezogen. Erst danach war die Drohne stabil und schaffte die Transition.',
           images: IMAGES_DE,
-          mosaicLabel: 'PID-Tuning und Flugtests',
+          mosaicLabel: 'PID-Tuning: Ausschnitte aus den Logs',
           mosaic: [
             {
-              src: '/img/pid-oscillation.webp',
-              alt: 'Logkurven mit stark schwingenden Regelgrößen direkt nach dem Arming',
-              caption: 'Vor dem Tuning: Schwingen',
+              src: '/img/pid-response.webp',
+              alt: 'Ausschnitt aus dem Fluglog mit mehreren Regelgrößen als Kurven',
+              caption: 'Fluglog: Regelgrößen',
             },
             {
-              src: '/img/pid-response.webp',
-              alt: 'Soll- und Istkurven von Roll und Pitch, die nach dem Tuning sauber folgen',
-              caption: 'Roll und Pitch folgen dem Sollwert',
+              src: '/img/pid-oscillation.webp',
+              alt: 'Logkurven der EKF-Varianz mit starken Ausschlägen',
+              caption: 'EKF-Varianz im Fluglog',
+            },
+            {
+              src: '/img/pid-mag.webp',
+              alt: 'Logkurven von Magnetometer und Motorausgang im Vergleich',
+              caption: 'Kompass und Motorstrom',
+            },
+            {
+              src: '/img/pid-gps.webp',
+              alt: 'GPS-Geschwindigkeit über die Zeit mit Markierungen für die Transition',
+              caption: 'GPS-Fahrt und EKF-Sprünge',
+            },
+            {
+              src: '/img/pid-airspeed.webp',
+              alt: 'Fahrtkurve eines zweiten Flugs mit Markierungen Transition FW done und Transition VTOL done',
+              caption: 'Fahrtkurve, zweiter Flug',
             },
             {
               src: '/img/pid-transition.webp',
               alt: 'Fahrtkurve eines Flugs mit den Markierungen Transition FW done und Transition VTOL done',
-              caption: 'Transition: Fahrt aufbauen, dann Starrflügel',
+              caption: 'Transition: Fahrt und Marker',
             },
             {
               src: '/img/pid-autotune.webp',
-              alt: 'Logkurven mit Motorausgängen und der Markierung Started autotune',
+              alt: 'Logkurven mit Motorausgängen und der Markierung Manual autotune',
               caption: 'Autotune und Motorausgänge',
+            },
+            {
+              src: '/img/pid-yaw.webp',
+              alt: 'Logkurven von Pitch und Yaw während des Autotune',
+              caption: 'Autotune: Pitch und Yaw',
             },
           ],
         },
@@ -507,21 +535,26 @@ export const content: Record<Lang, Copy> = {
           logoAlt: 'Seaquenz logo',
           bullets: [
             'Deployed AI models on the NVIDIA Jetson and later moved them to an in-house cloud server',
-            'Video and telemetry first over 433 MHz radio, then over 4G with a HAT on a Raspberry Pi',
             'Integrated the 360 LiDAR and put its readout into the ground station camera view, so everything runs outside Mission Planner',
           ],
-          mosaicLabel: 'Radio, LiDAR and AI',
-          mosaic: [
-            {
-              src: '/img/sea-433.webp',
-              alt: 'Two 433 MHz radio modules with antennas and cables',
-              caption: 'Before: 433 MHz radio, very short range',
-            },
-            {
-              src: '/img/sea-4g-hat.webp',
-              alt: '4G HAT with a SIM7600 module on a Raspberry Pi',
-              caption: 'After: 4G HAT on the Raspberry Pi',
-            },
+          link: {
+            label: 'Radio link and VPN',
+            text: 'At first the link ran over 433 MHz radio, with very short range. Then came a 4G HAT on a Raspberry Pi, and the drone sat on the company server over VPN. That way I could follow the flight from my phone or watch from the office while someone flew outside. Telemetry ran over the same connection as the office network.',
+            images: [
+              {
+                src: '/img/sea-433.webp',
+                alt: 'Two 433 MHz radio modules with antennas and cables',
+                caption: 'Before: 433 MHz radio, short range',
+              },
+              {
+                src: '/img/sea-4g-hat.webp',
+                alt: '4G HAT with a SIM7600 module on a Raspberry Pi',
+                caption: 'After: 4G HAT on the Raspberry Pi',
+              },
+            ],
+          },
+          duoLabel: 'LiDAR and AI',
+          duo: [
             {
               src: '/img/sea-lidar.webp',
               alt: 'Polar plot of the 360-degree LiDAR with range rings',
@@ -545,29 +578,49 @@ export const content: Record<Lang, Copy> = {
             'Flight tests, log analysis and autotune in Mission Planner',
             'Designed my own board for power supply and motor control and had it manufactured',
           ],
-          note: 'The aircraft was a tailsitter: take-off and landing like a quadcopter, then a transition into fixed-wing flight. Because the frame was built in-house, there were no ready-made controller parameters. I tuned every PID loop by hand; without that tuning it was neither stable nor able to transition.',
+          note: 'The aircraft was a tailsitter: take-off and landing like a quadcopter, then a transition into fixed-wing flight. Because the frame was built in-house, there were no ready-made controller parameters. I tuned every PID loop by hand, axis by axis, with flight tests and log analysis in Mission Planner. The log shows immediately whether an axis is too hard or too soft: oscillation, overshoot, or a kick right at the switch-over. Autotune gave me the first set of values; the rest I refined from the logs. Only after that was it stable and able to complete the transition.',
           images: IMAGES_EN,
-          mosaicLabel: 'PID tuning and flight tests',
+          mosaicLabel: 'PID tuning: excerpts from the logs',
           mosaic: [
             {
-              src: '/img/pid-oscillation.webp',
-              alt: 'Log curves with strongly oscillating control values right after arming',
-              caption: 'Before tuning: oscillation',
+              src: '/img/pid-response.webp',
+              alt: 'Excerpt from the flight log with several control values as curves',
+              caption: 'Flight log: control values',
             },
             {
-              src: '/img/pid-response.webp',
-              alt: 'Roll and pitch target and actual curves following cleanly after tuning',
-              caption: 'Roll and pitch follow the target',
+              src: '/img/pid-oscillation.webp',
+              alt: 'EKF variance log curves with strong spikes',
+              caption: 'EKF variance in the flight log',
+            },
+            {
+              src: '/img/pid-mag.webp',
+              alt: 'Magnetometer and motor output log curves compared',
+              caption: 'Compass and motor current',
+            },
+            {
+              src: '/img/pid-gps.webp',
+              alt: 'GPS speed over time with markers for the transition',
+              caption: 'GPS speed and EKF jumps',
+            },
+            {
+              src: '/img/pid-airspeed.webp',
+              alt: 'Airspeed curve from a second flight marked Transition FW done and Transition VTOL done',
+              caption: 'Airspeed, second flight',
             },
             {
               src: '/img/pid-transition.webp',
               alt: 'Airspeed curve from a flight marked Transition FW done and Transition VTOL done',
-              caption: 'Transition: build up speed, then fixed wing',
+              caption: 'Transition: speed and markers',
             },
             {
               src: '/img/pid-autotune.webp',
-              alt: 'Log curves with motor outputs and the Started autotune marker',
+              alt: 'Log curves with motor outputs and the Manual autotune marker',
               caption: 'Autotune and motor outputs',
+            },
+            {
+              src: '/img/pid-yaw.webp',
+              alt: 'Pitch and yaw log curves during autotune',
+              caption: 'Autotune: pitch and yaw',
             },
           ],
         },

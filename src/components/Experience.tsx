@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import type { Copy, ProjectImage } from '../content';
 import { asset } from '../asset';
 import Lightbox from './Lightbox';
+import Coverflow from './Coverflow';
 
 interface Viewer {
   images: ProjectImage[];
@@ -36,6 +37,7 @@ export default function Experience({ t }: { t: Copy['experience'] }) {
                 <span className="meta">
                   {item.org} · {item.period}
                 </span>
+                {item.note && <p className="exp-note">{item.note}</p>}
                 {item.bullets.length > 0 && (
                   <ul>
                     {item.bullets.map((b, j) => (
@@ -43,22 +45,60 @@ export default function Experience({ t }: { t: Copy['experience'] }) {
                     ))}
                   </ul>
                 )}
-                {item.note && <p className="exp-note">{item.note}</p>}
-                {item.images && item.images.length > 0 && (
-                  <div className="exp-gallery">
-                    {item.images.map((img, j) => (
-                      <button
-                        type="button"
-                        className="exp-thumb"
-                        key={img.src}
-                        onClick={() => setViewer({ images: item.images!, index: j })}
-                        aria-label={img.caption}
-                      >
-                        <img src={asset(img.src)} alt={img.alt} loading="lazy" />
-                      </button>
-                    ))}
+
+                {item.link && (
+                  <div className="exp-link">
+                    <div className="exp-link-media">
+                      {item.link.images.map((img, j) => (
+                        <button
+                          type="button"
+                          className="exp-link-item"
+                          key={img.src}
+                          onClick={() => setViewer({ images: item.link!.images, index: j })}
+                          aria-label={img.caption}
+                        >
+                          <img src={asset(img.src)} alt={img.alt} loading="lazy" />
+                          <span className="exp-link-cap">{img.caption}</span>
+                        </button>
+                      ))}
+                    </div>
+                    <div className="exp-link-body">
+                      <span className="exp-mosaic-label">{item.link.label}</span>
+                      <p>{item.link.text}</p>
+                    </div>
                   </div>
                 )}
+
+                {item.images && item.images.length > 0 && (
+                  <Coverflow
+                    images={item.images}
+                    bleed
+                    onOpen={(index) => setViewer({ images: item.images!, index })}
+                  />
+                )}
+
+                {item.duo && item.duo.length > 0 && (
+                  <div className="exp-duo-wrap">
+                    {item.duoLabel && (
+                      <span className="exp-mosaic-label">{item.duoLabel}</span>
+                    )}
+                    <div className="exp-duo">
+                      {item.duo.map((img, j) => (
+                        <button
+                          type="button"
+                          className="exp-duo-item"
+                          key={img.src}
+                          onClick={() => setViewer({ images: item.duo!, index: j })}
+                          aria-label={img.caption}
+                        >
+                          <img src={asset(img.src)} alt={img.alt} loading="lazy" />
+                          <span className="exp-duo-cap">{img.caption}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 {item.mosaic && item.mosaic.length > 0 && (
                   <div className="exp-mosaic-wrap">
                     {item.mosaicLabel && (
@@ -67,19 +107,25 @@ export default function Experience({ t }: { t: Copy['experience'] }) {
                     <div className="exp-mosaic">
                       {[0, 1].map((col) => (
                         <div className="exp-mosaic-col" key={col}>
-                          {item.mosaic!
-                            .filter((_, j) => j % 2 === col)
-                            .map((img, k) => (
+                          {item.mosaic!.map((img, j) =>
+                            j % 2 === col ? (
                               <button
                                 type="button"
                                 className="exp-mosaic-item"
                                 key={img.src}
-                                onClick={() => setViewer({ images: item.mosaic!, index: col + k * 2 })}
+                                onClick={() =>
+                                  setViewer({ images: item.mosaic!, index: j })
+                                }
                                 aria-label={img.caption}
                               >
-                                <img src={asset(img.src)} alt={img.alt} loading="lazy" />
+                                <img
+                                  src={asset(img.src)}
+                                  alt={img.alt}
+                                  loading="lazy"
+                                />
                               </button>
-                            ))}
+                            ) : null,
+                          )}
                         </div>
                       ))}
                     </div>

@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import type { Copy, ProjectImage } from '../content';
 import { asset } from '../asset';
 import Lightbox from './Lightbox';
+import Coverflow from './Coverflow';
 
 interface Viewer {
   images: ProjectImage[];
@@ -57,20 +58,11 @@ export default function Chess({ t }: { t: Copy['chess'] }) {
 
           <div className="chess-figs">
             <span className="chess-figs-label">{t.figuresLabel}</span>
-            <div className="chess-figs-grid">
-              {t.figures.map((f, i) => (
-                <button
-                  type="button"
-                  className="chess-fig"
-                  key={f.src}
-                  onClick={() => setViewer({ images: t.figures, index: i })}
-                  aria-label={f.caption}
-                >
-                  <img src={asset(f.src)} alt={f.alt} loading="lazy" />
-                  <span className="chess-fig-caption">{f.caption}</span>
-                </button>
-              ))}
-            </div>
+            <Coverflow
+              images={t.figures}
+              fit="contain"
+              onOpen={(index) => setViewer({ images: t.figures, index })}
+            />
           </div>
         </div>
       </div>

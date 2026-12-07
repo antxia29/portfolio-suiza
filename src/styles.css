@@ -315,46 +315,71 @@ button {
   background: var(--accent);
 }
 
-/* Imágenes del UAV dentro de la experiencia */
-.exp-gallery {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 16px;
+/* Nota, bloque de enlace, pareja y mosaico dentro de la experiencia */
+.exp-note {
+  max-width: 62ch;
+  margin: 16px 0 14px;
+  padding-left: 16px;
+  border-left: 1px solid var(--accent);
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink);
 }
-.exp-thumb {
+
+/* Bloque aparte para la radio y el VPN: va separado de la lista de tareas */
+.exp-link {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 26px;
+  align-items: start;
+  margin-top: 24px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.exp-link-media {
+  display: grid;
+  gap: 8px;
+}
+.exp-link-item {
   padding: 0;
   border: 1px solid var(--line);
-  background: none;
+  background: #0d0d0d;
   cursor: pointer;
   overflow: hidden;
   transition: border-color 0.25s ease;
 }
-.exp-thumb img {
+.exp-link-item img {
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  transition: transform 0.4s ease;
+  height: auto;
 }
-.exp-thumb:hover {
+.exp-link-item:hover {
   border-color: var(--ink);
 }
-.exp-thumb:hover img {
-  transform: scale(1.05);
+.exp-link-cap {
+  display: block;
+  padding: 6px 8px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--muted);
+}
+.exp-link-body p {
+  max-width: 56ch;
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--muted);
 }
 
-/* Nota y mosaico de capturas dentro de la experiencia */
-.exp-note {
-  max-width: 60ch;
-  margin-top: 16px;
-  padding-left: 16px;
-  border-left: 1px solid var(--accent);
-  font-size: 14.5px;
-  line-height: 1.6;
-  color: var(--ink);
-}
+.exp-duo-wrap,
 .exp-mosaic-wrap {
-  margin-top: 18px;
+  margin-top: 24px;
 }
 .exp-mosaic-label {
   display: block;
@@ -365,15 +390,52 @@ button {
   text-transform: uppercase;
   color: var(--muted);
 }
-.exp-mosaic {
+.exp-duo {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
+  max-width: 560px;
+}
+.exp-duo-item {
+  padding: 0;
+  border: 1px solid var(--line);
+  background: #0d0d0d;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.25s ease;
+}
+.exp-duo-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.exp-duo-item:hover {
+  border-color: var(--ink);
+}
+.exp-duo-cap {
+  display: block;
+  padding: 6px 8px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--muted);
+}
+
+/* Mosaico pequeño: manda la explicación, las capturas son de apoyo */
+.exp-mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
   align-items: start;
+  max-width: 440px;
 }
 .exp-mosaic-col {
   display: grid;
-  gap: 8px;
+  gap: 6px;
+  min-width: 0;
 }
 .exp-mosaic-item {
   padding: 0;
@@ -394,6 +456,95 @@ button {
 }
 .exp-mosaic-item:hover img {
   opacity: 0.88;
+}
+
+/* ===== Abanico de fotos (mismo gesto que la placa del UAV) ===== */
+.cf {
+  position: relative;
+  height: 330px;
+  margin-top: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1100px;
+  perspective-origin: 50% 50%;
+}
+.cf--bleed {
+  width: calc(100% + 158px);
+  margin-left: -158px;
+}
+.cf--sm {
+  height: 250px;
+  margin-top: 26px;
+}
+.cf-card {
+  position: absolute;
+  width: 35%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: #0d0d0d;
+  overflow: hidden;
+  cursor: pointer;
+  z-index: var(--z);
+  transform: translateX(calc(var(--offset) * var(--spread-rest, 58%)))
+    translateZ(calc(var(--abs) * -120px))
+    rotateY(calc(var(--offset) * -24deg))
+    scale(calc(1 - var(--abs) * 0.06));
+  filter: brightness(calc(1 - var(--abs) * 0.14));
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.4s ease, box-shadow 0.4s ease;
+}
+.cf--sm .cf-card {
+  width: 30%;
+}
+.cf:hover .cf-card {
+  transform: translateX(calc(var(--offset) * var(--spread-hover, 70%)))
+    translateZ(calc(var(--abs) * -50px))
+    rotateY(calc(var(--offset) * -28deg))
+    scale(calc(1 - var(--abs) * 0.035));
+  filter: brightness(1);
+}
+/* La tarjeta se abre en su sitio: si se moviera al centro, el ratón dejaría
+   de estar encima y entraría en un bucle de abrir y cerrar. */
+.cf-card:hover {
+  transform: translateX(calc(var(--offset) * var(--spread-hover, 70%)))
+    translateZ(60px)
+    rotateY(calc(var(--offset) * -16deg))
+    scale(1.08) !important;
+  filter: brightness(1.04) !important;
+  z-index: 30 !important;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.22);
+}
+.cf:hover .cf-card:not(:hover) {
+  filter: brightness(0.86);
+}
+.cf-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cf--contain .cf-card img {
+  object-fit: contain;
+}
+.cf-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 12px 14px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.74));
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 12px;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.cf-card:hover .cf-caption,
+.cf-card:focus-visible .cf-caption {
+  opacity: 1;
+  transform: none;
 }
 
 /* ===== Lightbox ===== */
@@ -590,6 +741,13 @@ button {
   padding-top: 22px;
   border-top: 1px solid var(--line);
 }
+.chess-figs .cf {
+  height: 360px;
+  margin-top: 22px;
+}
+.chess-figs .cf-card {
+  width: 42%;
+}
 .chess-figs-label {
   display: block;
   font-family: var(--font-display);
@@ -599,40 +757,6 @@ button {
   text-transform: uppercase;
   color: var(--muted);
   margin-bottom: 18px;
-}
-.chess-figs-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  align-items: start;
-}
-.chess-fig {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: none;
-  background: none;
-  text-align: left;
-  cursor: pointer;
-}
-.chess-fig img {
-  width: 100%;
-  height: 240px;
-  object-fit: cover;
-  object-position: center;
-  border: 1px solid var(--line);
-  transition: border-color 0.25s ease, transform 0.3s ease;
-}
-.chess-fig:hover img {
-  border-color: var(--ink);
-  transform: translateY(-3px);
-}
-.chess-fig-caption {
-  display: block;
-  padding-top: 9px;
-  font-family: var(--font-display);
-  font-size: 11.5px;
-  color: var(--muted);
 }
 
 /* ===== Educación ===== */
@@ -800,9 +924,6 @@ button {
   .section-num {
     margin-bottom: 0;
   }
-  .exp-gallery {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
   .skills {
     grid-template-columns: 1fr;
     gap: 32px;
@@ -821,6 +942,13 @@ button {
     flex-basis: 76px;
     height: 40px;
   }
+  .cf {
+    height: 280px;
+  }
+  .cf--bleed {
+    width: calc(100% + 92px);
+    margin-left: -92px;
+  }
   .tl {
     --tl-w: 92px;
     margin-top: 32px;
@@ -836,9 +964,6 @@ button {
   .chess-figs {
     margin-top: 36px;
   }
-  .chess-fig img {
-    height: 200px;
-  }
   .footer .container {
     flex-direction: column;
     gap: 6px;
@@ -846,15 +971,13 @@ button {
 }
 
 @media (max-width: 640px) {
-  .exp-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .exp {
+    flex-direction: column;
+    gap: 8px;
   }
-  .chess-figs-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  .chess-fig img {
-    height: auto;
+  .exp-logo {
+    flex: 0 0 auto;
+    height: 36px;
   }
   /* En pantalla estrecha la fecha va encima del título: si no, la columna
      de fechas se come la mitad del ancho del texto. */
@@ -877,9 +1000,63 @@ button {
   }
 }
 
+@media (max-width: 760px) {
+  /* El abanico se convierte en rejilla para que las fotos se vean enteras */
+  .cf,
+  .cf--bleed,
+  .cf--sm,
+  .chess-figs .cf {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: auto;
+    height: auto;
+    margin: 22px 0 0;
+    perspective: none;
+  }
+  .cf-card,
+  .cf--sm .cf-card,
+  .chess-figs .cf-card {
+    position: static;
+    width: auto;
+    aspect-ratio: auto;
+    transform: none !important;
+    filter: none;
+    z-index: auto;
+  }
+  .cf-card img {
+    width: 100%;
+    height: auto;
+    object-fit: fill;
+  }
+  .cf-caption {
+    position: static;
+    padding: 6px 7px 0;
+    background: none;
+    color: var(--muted);
+    font-size: 10px;
+    opacity: 1;
+    transform: none;
+  }
+  .exp-link {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .exp-link-media {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 @media (max-width: 520px) {
   .tl-photos {
     grid-template-columns: 1fr;
+  }
+  .exp-duo {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+  }
+  .exp-mosaic {
+    max-width: 100%;
   }
 }
 
